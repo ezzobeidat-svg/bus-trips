@@ -23,6 +23,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 header{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
 header h1{font-size:22px;margin:0;flex:1}
 header button{min-height:44px;min-width:44px;border-radius:10px;padding:0 10px}
+#lang{font-size:16px;font-weight:700;border:1.5px solid #ffffff66}
 #sync{font-size:15px;display:flex;align-items:center;gap:8px;background:#ffffff1c}
 #sync i{width:10px;height:10px;border-radius:50%;background:var(--bus);flex:none}
 #sync.ok i{background:#4fd08f}#sync.err i{background:#ff7b70}
@@ -60,6 +61,50 @@ label,.lab{display:block;font-weight:600;margin:14px 0 5px}
 .check{display:flex;align-items:center;gap:12px;min-height:54px;margin:8px 0}
 .check input{width:30px;height:30px;min-height:0;padding:0;flex:none;-webkit-appearance:auto;appearance:auto;accent-color:var(--ok)}
 .pages img{width:100%;display:block;background:#fff;border:1px solid var(--line);margin-top:14px}
+#texts,#extras{display:block}
+.addf{margin-top:14px;background:#fff;border:1.5px dashed #8e99a8;border-radius:12px;padding:12px}
+.addf .row{margin-top:8px}.addf .row button{flex:0 0 auto}
+.fl{display:flex;align-items:end;justify-content:space-between;gap:8px}.fl button{color:var(--mute);font-size:15px;min-height:40px;padding:0 8px}
+.wide{display:none}
+@media (min-width:1000px){
+.wide{display:block}.phone{display:none!important}
+body{font-size:16px}
+header{padding:12px 24px;height:68px}
+nav{inset-block:68px 0;inset-inline:0 auto;width:190px;flex-direction:column;border:0;border-inline-end:1px solid var(--line);padding:16px 10px;gap:6px}
+nav button{flex:none;min-height:50px;text-align:start;padding:0 16px;border:0;border-radius:10px;font-size:17px}
+nav button:hover{background:var(--bg)}
+nav button[aria-current=page]{background:#fff3cf}
+#install{margin-top:auto;font-size:15px}
+main{max-width:none;margin:0;margin-inline-start:190px;padding:20px 24px 40px}
+main.split{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:24px;align-items:start}
+main.split #v-form{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;background:var(--card);border-radius:14px;padding:4px 20px 20px}
+main.split .low{display:none}
+.main,.sec{width:auto;min-height:46px;font-size:16px;border-radius:10px;padding:6px 20px}
+input,select,textarea{min-height:44px;padding:7px 10px;border-radius:9px}
+label,.lab{margin:12px 0 4px;font-size:15px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar .month{margin:0;gap:4px}.bar .month b{min-width:130px;text-align:center;font-size:18px}.bar .month button{width:42px;height:42px;border-radius:9px}.bar .month button:hover{background:#fff}
+.bar #q{flex:1 1 200px;width:auto;max-width:380px}
+.sum{margin:16px 0;max-width:620px}.sum b{font-size:22px}
+#texts{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}
+.chips button{min-height:34px;padding:3px 10px;font-size:15px}
+.total{padding:10px 16px;font-size:19px}
+#f .btns{display:flex;gap:10px;margin-top:14px;position:sticky;bottom:-20px;background:var(--card);padding:12px 0;border-top:1px solid var(--line)}#f .btns>*{flex:1;margin:0!important}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:14px;align-items:end}.filters .row{display:contents}.filters .check{margin:0;min-height:44px}
+#v-report .acts{display:flex;gap:12px}#v-report .acts>*{width:auto!important;margin:0!important}
+#v-report .total{max-width:420px}
+#v-settings{max-width:520px}
+#v-preview>.row{max-width:420px}#v-preview select{max-width:200px}#pages{max-width:820px}
+#toast{bottom:28px}
+}
+.tw{overflow-x:auto;background:var(--card);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{position:sticky;top:0;text-align:start;font-size:15px;white-space:nowrap;background:#fff3cf}
+th button{font-weight:700;min-height:44px;padding:0 12px;width:100%;text-align:start}
+td{padding:10px 12px;border-top:1px solid var(--line);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f6f8fa}tbody tr.on{background:#fff8e3}
+td .pay{font-weight:600;font-size:15px;min-height:32px;padding:0 10px;border-radius:8px;background:#fdecea;color:var(--bad)}td .pay.y{background:#e4f4ec;color:var(--ok)}
 #toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom));margin:auto;max-width:600px;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;text-align:center;z-index:9}
 #printArea{display:none}
 @page{size:A4;margin:0}
@@ -67,38 +112,40 @@ label,.lab{display:block;font-weight:600;margin:14px 0 5px}
 </style>
 </head>
 <body>
-<header><button id="back" hidden aria-label="رجوع">➜</button><h1 id="title"></h1><button id="sync"><i></i><span></span></button></header>
+<header><button id="back" hidden aria-label="رجوع">➜</button><h1 id="title"></h1><button id="lang"></button><button id="sync"><i></i><span></span></button></header>
 <main>
 <section id="v-list">
-  <button class="main" id="new" data-t="newTrip"></button>
+  <div class="bar"><button class="main" id="new" data-t="newTrip"></button>
   <div class="month"><button id="mPrev">›</button><b id="mName"></b><button id="mNext">‹</button></div>
+  <input id="q" type="search" class="wideq"><button class="sec wide" id="lx" data-t="xlsx"></button><button class="sec wide" id="lp" data-t="pdfList"></button></div>
   <div class="sum"><div><b id="sN"></b><span data-t="trips"></span></div><div><b id="sT"></b><span data-t="total"></span></div><div><b id="sU"></b><span data-t="unpaid"></span></div></div>
-  <input id="q" type="search">
   <div id="items"></div>
 </section>
 <section id="v-form" hidden>
   <form id="f" autocomplete="off" novalidate>
     <div class="row"><div><label for="i-date" data-t="date"></label><input id="i-date" name="date" type="date"></div><div><label for="i-time" data-t="time"></label><input id="i-time" name="time" type="time"></div></div>
-    <div id="texts"></div>
+    <div id="texts"></div><div id="extras"></div>
     <div class="row"><div><label for="i-qty" data-t="qty"></label><input id="i-qty" name="qty" type="number" inputmode="decimal" min="0" step="any"></div><div><label for="i-price" data-t="price"></label><input id="i-price" name="price" type="number" inputmode="decimal" min="0" step="any"></div></div>
     <div class="total"><span data-t="total"></span><span id="ft"></span></div>
     <label class="check"><input type="checkbox" id="i-paid" name="paid"><span data-t="paidQ"></span></label>
     <label for="i-notes" data-t="notes"></label><textarea id="i-notes" name="notes"></textarea>
-    <button class="main" style="margin-top:16px" data-t="save"></button>
+    <div class="addf"><button type="button" class="sec" id="fOpen" data-t="addField"></button><div id="fBox" hidden><label for="fName" data-t="fName"></label><div class="row"><input id="fName" maxlength="40"><button type="button" class="sec" id="fAdd" data-t="add"></button></div><div class="chips" id="fSug"></div><p class="hint" data-t="fHint"></p></div><p class="hint danger" id="fOld" data-t="fOld" hidden></p></div>
+    <div class="btns"><button class="main" style="margin-top:16px;width:100%" data-t="save"></button><button type="button" class="sec wide" id="saveNew" data-t="saveNew"></button></div>
   </form>
   <div id="more" hidden><div class="row" style="margin-top:12px"><button class="sec" id="rep" data-t="repeat"></button><button class="sec" id="prt" data-t="print"></button></div>
   <button class="sec danger" id="del" style="width:100%;margin-top:12px" data-t="del"></button></div>
 </section>
 <section id="v-report" hidden>
-  <label for="rc" data-t="customer"></label><select id="rc"></select>
+  <div class="filters"><div><label for="rc" data-t="customer"></label><select id="rc"></select></div>
   <div class="row"><div><label for="rf" data-t="fromDate"></label><input id="rf" type="date"></div><div><label for="rt" data-t="toDate"></label><input id="rt" type="date"></div></div>
-  <label class="check"><input type="checkbox" id="ru"><span data-t="onlyUnpaid"></span></label>
+  <label class="check"><input type="checkbox" id="ru"><span data-t="onlyUnpaid"></span></label></div>
   <div class="total"><span id="rn"></span><span id="rs"></span></div>
-  <button class="main" id="rgo" data-t="showReport"></button>
-  <button class="sec" id="csv" style="width:100%;margin-top:12px" data-t="csv"></button>
+  <div class="acts"><button class="main" id="rgo" data-t="showReport"></button>
+  <button class="sec" id="csv" style="width:100%;margin-top:12px" data-t="xlsx"></button></div>
+  <div id="rItems" class="wide" style="margin-top:18px"></div>
 </section>
 <section id="v-preview" hidden>
-  <div class="row"><button class="main" id="share" data-t="share"></button><button class="sec" id="doPrint" data-t="print"></button></div>
+  <div class="row"><button class="main" id="share"></button><button class="sec" id="doPrint" data-t="print"></button></div>
   <label for="dl" data-t="docLang"></label><select id="dl"><option value="he">עברית</option><option value="ar">العربية</option></select>
   <div class="pages" id="pages"></div>
 </section>
@@ -106,24 +153,26 @@ label,.lab{display:block;font-weight:600;margin:14px 0 5px}
   <label for="c-lang" data-t="lang"></label><select id="c-lang"><option value="ar">العربية</option><option value="he">עברית</option></select>
   <label for="c-biz" data-t="biz"></label><input id="c-biz">
   <label for="c-phone" data-t="phone"></label><input id="c-phone" type="tel" dir="ltr">
-  <label for="c-url" data-t="url"></label><input id="c-url" type="url" dir="ltr" placeholder="https://script.google.com/…/exec">
-  <label for="c-key" data-t="key"></label><input id="c-key" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <p class="hint" data-t="setHint"></p>
-  <button class="main" id="c-save" data-t="saveTest"></button>
+  <div id="keyBox"><label for="c-key" data-t="key"></label><input id="c-key" type="password" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <p class="hint" data-t="setHint"></p></div>
+  <div id="linked" hidden><p class="lab" style="color:var(--ok)" data-t="linked"></p><button class="sec" id="rekey" data-t="rekey"></button></div>
+  <button class="main" id="c-save" style="margin-top:16px" data-t="saveTest"></button>
 </section>
 </main>
-<nav><button data-go="list" data-t="navList"></button><button data-go="report" data-t="navReport"></button><button data-go="settings" data-t="navSet"></button></nav>
+<nav><button data-go="list" data-t="navList"></button><button data-go="report" data-t="navReport"></button><button data-go="settings" data-t="navSet"></button><button id="install" data-t="install" hidden></button></nav>
 <div id="toast" role="status" hidden></div>
 <div id="printArea"></div>
 <script>
 'use strict';
 const T={
-ar:{app:'رحلاتي',newTrip:'+ رحلة جديدة',edit:'تفاصيل الرحلة',trips:'رحلات',total:'المجموع',unpaid:'غير مدفوع',search:'بحث: زبون، مكان، مركبة…',date:'التاريخ',time:'الساعة',customer:'الزبون',item:'البند',from:'من مكان',to:'إلى مكان',driver:'السائق',vehicle:'المركبة',ref:'رقم المرجع',ref2:'رقم مرجع 2',qty:'الكمية',price:'السعر (₪)',paidQ:'تم الدفع',paid:'مدفوع',notes:'ملاحظات',save:'حفظ الرحلة',repeat:'تكرار الرحلة',print:'طباعة',del:'حذف الرحلة',delQ:'حذف هذه الرحلة نهائيًا؟',fromDate:'من تاريخ',toDate:'إلى تاريخ',onlyUnpaid:'غير المدفوعة فقط',showReport:'عرض الكشف',csv:'تنزيل ملف لـ Excel',share:'إرسال PDF',docLang:'لغة الورقة',lang:'لغة التطبيق',biz:'الاسم الذي يظهر على الورقة',phone:'هاتف',url:'رابط الجدول',key:'رمز الدخول',setHint:'بدون رابط ورمز تُحفظ الرحلات على هذا الهاتف فقط.',saveTest:'حفظ وفحص الاتصال',navList:'الرحلات',navReport:'كشف وطباعة',navSet:'الإعدادات',all:'كل الزبائن',none:'لا توجد رحلات في هذا الشهر',noFind:'لا توجد نتائج',saved:'تم حفظ الرحلة',deleted:'تم حذف الرحلة',needDate:'اختر التاريخ',needCust:'اكتب اسم الزبون',badNum:'أدخل رقمًا صحيحًا في الكمية والسعر',local:'على الهاتف فقط',ok:'محفوظ بالجدول',wait:'بانتظار الإرسال',syncing:'جارٍ الإرسال…',eKey:'رمز الدخول غير صحيح',eNet:'لا يوجد اتصال بالجدول. الرحلات محفوظة على الهاتف وستُرسل لاحقًا.',connected:'الاتصال يعمل، والجدول جاهز',savedLocal:'تم الحفظ. الرحلات على هذا الهاتف فقط.',badUrl:'الرابط يجب أن يبدأ بـ https://script.google.com وينتهي بـ exec',full:'تعذّر الحفظ على هذا الهاتف. لا تغلق التطبيق قبل إرسال الرحلات.',preparing:'جارٍ التحضير…',repeated:'نسخة جديدة بتاريخ اليوم. راجعها ثم احفظ.',dTrip:'تفاصيل رحلة',dReport:'كشف رحلات',period:'الفترة',page:'صفحة',sum:'المجموع الكلي',yes:'نعم',no:'لا',route:'المسار',sign:'التوقيع',nothing:'لا توجد رحلات لعرضها',back:'رجوع',prev:'الشهر السابق',next:'الشهر التالي',priceD:'السعر'},
-he:{app:'הנסיעות שלי',newTrip:'+ נסיעה חדשה',edit:'פרטי נסיעה',trips:'נסיעות',total:'סה"כ',unpaid:'לא שולם',search:'חיפוש: לקוח, מקום, רכב…',date:'תאריך',time:'שעה',customer:'לקוח',item:'פריט',from:'ממקום',to:'למקום',driver:'נהג',vehicle:'רכב',ref:'אסמכתא',ref2:'אסמכתא 2',qty:'כמות',price:'מחיר (₪)',paidQ:'שולם',paid:'שולם',notes:'הערות',save:'שמירת נסיעה',repeat:'שכפול נסיעה',print:'הדפסה',del:'מחיקת נסיעה',delQ:'למחוק את הנסיעה לצמיתות?',fromDate:'מתאריך',toDate:'עד תאריך',onlyUnpaid:'רק נסיעות שלא שולמו',showReport:'הצגת דוח',csv:'הורדת קובץ ל-Excel',share:'שליחת PDF',docLang:'שפת המסמך',lang:'שפת האפליקציה',biz:'השם שיופיע על המסמך',phone:'טלפון',url:'קישור לגיליון',key:'קוד כניסה',setHint:'ללא קישור וקוד הנסיעות נשמרות בטלפון הזה בלבד.',saveTest:'שמירה ובדיקת חיבור',navList:'נסיעות',navReport:'דוח והדפסה',navSet:'הגדרות',all:'כל הלקוחות',none:'אין נסיעות בחודש זה',noFind:'אין תוצאות',saved:'הנסיעה נשמרה',deleted:'הנסיעה נמחקה',needDate:'יש לבחור תאריך',needCust:'יש למלא שם לקוח',badNum:'יש להזין מספר תקין בכמות ובמחיר',local:'בטלפון בלבד',ok:'נשמר בגיליון',wait:'ממתין לשליחה',syncing:'שולח…',eKey:'קוד הכניסה שגוי',eNet:'אין חיבור לגיליון. הנסיעות שמורות בטלפון ויישלחו בהמשך.',connected:'החיבור תקין והגיליון מוכן',savedLocal:'נשמר. הנסיעות בטלפון הזה בלבד.',badUrl:'הקישור צריך להתחיל ב-https://script.google.com ולהסתיים ב-exec',full:'השמירה בטלפון נכשלה. אין לסגור את האפליקציה לפני שליחת הנסיעות.',preparing:'בהכנה…',repeated:'עותק חדש בתאריך היום. יש לבדוק ולשמור.',dTrip:'פרטי נסיעה',dReport:'פירוט נסיעות',period:'תקופה',page:'עמוד',sum:'סה"כ כללי',yes:'כן',no:'לא',route:'מסלול',sign:'חתימה',nothing:'אין נסיעות להצגה',back:'חזרה',prev:'החודש הקודם',next:'החודש הבא',priceD:'מחיר'}};
+ar:{addField:'+ إضافة تفصيل آخر',fName:'اسم التفصيل',add:'إضافة',fHint:'سيظهر الحقل في كل الرحلات، وكعمود جديد في الجدول.',fOld:'التفاصيل الإضافية محفوظة على هذا الجهاز فقط حتى يُحدَّث سكربت الجدول.',fDup:'هذا الحقل موجود',hide:'إخفاء',hideQ:'إخفاء هذا الحقل من كل الرحلات؟ ما كُتب فيه يبقى في الجدول.',xlsx:'تنزيل Excel',pdfList:'كشف PDF',pdfDown:'تنزيل PDF',saveNew:'حفظ وإضافة أخرى',install:'تثبيت على الحاسوب',discard:'لم تُحفظ التعديلات. هل تريد تركها؟',sug:['عدد الركاب','ساعة العودة','هاتف الزبون','كيلومترات','اسم المرافق','محطات في الطريق'],app:'رحلاتي',newTrip:'+ رحلة جديدة',edit:'تفاصيل الرحلة',trips:'رحلات',total:'المجموع',unpaid:'غير مدفوع',search:'بحث: زبون، مكان، مركبة…',date:'التاريخ',time:'الساعة',customer:'الزبون',item:'البند',from:'من مكان',to:'إلى مكان',driver:'السائق',vehicle:'المركبة',ref:'رقم المرجع',ref2:'رقم مرجع 2',qty:'الكمية',price:'السعر (₪)',paidQ:'تم الدفع',paid:'مدفوع',notes:'ملاحظات',save:'حفظ الرحلة',repeat:'تكرار الرحلة',print:'طباعة',del:'حذف الرحلة',delQ:'حذف هذه الرحلة نهائيًا؟',fromDate:'من تاريخ',toDate:'إلى تاريخ',onlyUnpaid:'غير المدفوعة فقط',showReport:'عرض الكشف',csv:'تنزيل ملف لـ Excel',share:'إرسال PDF',docLang:'لغة الورقة',lang:'لغة التطبيق',biz:'الاسم الذي يظهر على الورقة',phone:'هاتف',key:'رمز الدخول',setHint:'يُطلب مرة واحدة فقط على هذا الهاتف، ثم يختفي.',saveTest:'حفظ',linked:'✓ التطبيق مربوط بالجدول',rekey:'تغيير رمز الدخول',navList:'الرحلات',navReport:'كشف وطباعة',navSet:'الإعدادات',all:'كل الزبائن',none:'لا توجد رحلات في هذا الشهر',noFind:'لا توجد نتائج',saved:'تم حفظ الرحلة',deleted:'تم حذف الرحلة',needDate:'اختر التاريخ',needCust:'اكتب اسم الزبون',badNum:'أدخل رقمًا صحيحًا في الكمية والسعر',local:'على الهاتف فقط',ok:'محفوظ بالجدول',wait:'بانتظار الإرسال',syncing:'جارٍ الإرسال…',eKey:'رمز الدخول غير صحيح',eNet:'لا يوجد اتصال بالجدول. الرحلات محفوظة على الهاتف وستُرسل لاحقًا.',connected:'الاتصال يعمل، والجدول جاهز',savedLocal:'تم الحفظ. الرحلات على هذا الهاتف فقط.',full:'تعذّر الحفظ على هذا الهاتف. لا تغلق التطبيق قبل إرسال الرحلات.',preparing:'جارٍ التحضير…',repeated:'نسخة جديدة بتاريخ اليوم. راجعها ثم احفظ.',dTrip:'تفاصيل رحلة',dReport:'كشف رحلات',period:'الفترة',page:'صفحة',sum:'المجموع الكلي',yes:'نعم',no:'لا',route:'المسار',sign:'التوقيع',nothing:'لا توجد رحلات لعرضها',back:'رجوع',prev:'الشهر السابق',next:'الشهر التالي',priceD:'السعر'},
+he:{addField:'+ הוספת פרט נוסף',fName:'שם הפרט',add:'הוספה',fHint:'השדה יופיע בכל הנסיעות וכעמודה חדשה בגיליון.',fOld:'הפרטים הנוספים שמורים במכשיר הזה בלבד עד לעדכון הסקריפט של הגיליון.',fDup:'השדה כבר קיים',hide:'הסתרה',hideQ:'להסתיר את השדה מכל הנסיעות? מה שנכתב בו יישאר בגיליון.',xlsx:'הורדת Excel',pdfList:'דוח PDF',pdfDown:'הורדת PDF',saveNew:'שמירה והוספת עוד',install:'התקנה במחשב',discard:'השינויים לא נשמרו. לצאת בכל זאת?',sug:['מספר נוסעים','שעת חזרה','טלפון לקוח','קילומטרים','שם המלווה','תחנות בדרך'],app:'הנסיעות שלי',newTrip:'+ נסיעה חדשה',edit:'פרטי נסיעה',trips:'נסיעות',total:'סה"כ',unpaid:'לא שולם',search:'חיפוש: לקוח, מקום, רכב…',date:'תאריך',time:'שעה',customer:'לקוח',item:'פריט',from:'ממקום',to:'למקום',driver:'נהג',vehicle:'רכב',ref:'אסמכתא',ref2:'אסמכתא 2',qty:'כמות',price:'מחיר (₪)',paidQ:'שולם',paid:'שולם',notes:'הערות',save:'שמירת נסיעה',repeat:'שכפול נסיעה',print:'הדפסה',del:'מחיקת נסיעה',delQ:'למחוק את הנסיעה לצמיתות?',fromDate:'מתאריך',toDate:'עד תאריך',onlyUnpaid:'רק נסיעות שלא שולמו',showReport:'הצגת דוח',csv:'הורדת קובץ ל-Excel',share:'שליחת PDF',docLang:'שפת המסמך',lang:'שפת האפליקציה',biz:'השם שיופיע על המסמך',phone:'טלפון',key:'קוד כניסה',setHint:'נדרש פעם אחת בלבד בטלפון הזה, ואז נעלם.',saveTest:'שמירה',linked:'✓ האפליקציה מחוברת לגיליון',rekey:'החלפת קוד כניסה',navList:'נסיעות',navReport:'דוח והדפסה',navSet:'הגדרות',all:'כל הלקוחות',none:'אין נסיעות בחודש זה',noFind:'אין תוצאות',saved:'הנסיעה נשמרה',deleted:'הנסיעה נמחקה',needDate:'יש לבחור תאריך',needCust:'יש למלא שם לקוח',badNum:'יש להזין מספר תקין בכמות ובמחיר',local:'בטלפון בלבד',ok:'נשמר בגיליון',wait:'ממתין לשליחה',syncing:'שולח…',eKey:'קוד הכניסה שגוי',eNet:'אין חיבור לגיליון. הנסיעות שמורות בטלפון ויישלחו בהמשך.',connected:'החיבור תקין והגיליון מוכן',savedLocal:'נשמר. הנסיעות בטלפון הזה בלבד.',full:'השמירה בטלפון נכשלה. אין לסגור את האפליקציה לפני שליחת הנסיעות.',preparing:'בהכנה…',repeated:'עותק חדש בתאריך היום. יש לבדוק ולשמור.',dTrip:'פרטי נסיעה',dReport:'פירוט נסיעות',period:'תקופה',page:'עמוד',sum:'סה"כ כללי',yes:'כן',no:'לא',route:'מסלול',sign:'חתימה',nothing:'אין נסיעות להצגה',back:'חזרה',prev:'החודש הקודם',next:'החודש הבא',priceD:'מחיר'}};
 const TEXT=['customer','item','from','to','driver','vehicle','ref','ref2'],SUGGEST=TEXT.slice(0,6);
+const SHEET_URL='https://script.google.com/macros/s/AKfycbwIo2r0nsU5jcl9NEz7MmJIV_RcRSBU737soOAHuU3ajYZwIjcDrX8lDIqSn6H5p4ANBA/exec';
 const $=id=>document.getElementById(id),KEY='bus-trips-v1';
-let S={trips:{},dirty:{},cfg:{lang:'ar',url:'',key:'',biz:'',phone:''}};
+let S={trips:{},dirty:{},fields:[],addF:[],dropF:[],cfg:{lang:/^(he|iw)/.test(navigator.language)?'he':'ar',url:'',key:'',biz:'',phone:''}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.trips)S={...S,...o,cfg:{...S.cfg,...o.cfg}}}catch(e){}
+if(S.cfg.url!==SHEET_URL){for(const i in S.trips)S.dirty[i]=S.dirty[i]||S.trips[i].updated||'1';S.cfg.url=SHEET_URL}
 const t=k=>T[S.cfg.lang][k];
 let toastT;function toast(m,ms=3200){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,ms)}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast(t('full'),7000);return false}}
@@ -143,21 +192,27 @@ async function sync(){
   const{url,key}=S.cfg;if(!url||!key){state='local';badge();return false}
   if(busy){again=true;return false}
   busy=true;state='syncing';badge();
-  const sent={...S.dirty},ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),40000);let ok=false;
+  const sent={...S.dirty},sa=[...S.addF],sd=[...S.dropF],ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),40000);let ok=false;
   try{
-    const r=await fetch(url,{method:'POST',body:JSON.stringify({key,trips:Object.keys(sent).map(i=>S.trips[i])}),signal:ctl.signal});
+    const r=await fetch(url,{method:'POST',body:JSON.stringify({key,addFields:sa,dropFields:sd,trips:Object.keys(sent).map(i=>S.trips[i])}),signal:ctl.signal});
     const j=await r.json();
-    if(!j.ok){state=j.error==='key'?'eKey':'eNet'}
+    if(!j.ok){state=j.error==='key'?'eKey':'eNet';if(state==='eKey'){S.cfg.linked=false;persist()}}
     else if(S.cfg.url!==url){again=true}
     else{
+      const was=S.fields;
+      if(j.fields){
+        S.addF=S.addF.filter(f=>!sa.includes(f));S.dropF=S.dropF.filter(f=>!sd.includes(f));
+        S.fields=[...j.fields.filter(f=>!S.dropF.includes(f)),...S.addF.filter(f=>!j.fields.includes(f))];
+        if(!S.cfg.srv2){S.cfg.srv2=true;for(const i in S.trips){const x=S.trips[i];if(!sent[i]&&x.extra&&Object.keys(x.extra).length){S.dirty[i]=x.updated||'1';again=true}}}
+      }else{S.cfg.srv2=false;j.trips.forEach(x=>{const o=S.trips[x.id];if(o&&o.extra)x.extra=o.extra})}
       const kept=Object.values(S.trips).filter(x=>!x.deleted&&!sent[x.id]);
-      if(!j.trips.length&&kept.length){kept.forEach(x=>S.dirty[x.id]=S.dirty[x.id]||x.updated);again=true} // جدول فارغ: نعيد رفع ما على الهاتف
+      if(!j.trips.length&&kept.length){S.addF=[...new Set([...S.addF,...was])].filter(f=>!S.dropF.includes(f));S.fields=[...new Set([...S.fields,...S.addF])];kept.forEach(x=>S.dirty[x.id]=S.dirty[x.id]||x.updated);again=true} // جدول فارغ: نعيد رفع ما على الهاتف
       else{
         const n={};j.trips.forEach(x=>n[x.id]=x);
         for(const i in S.dirty){if(S.dirty[i]===sent[i])delete S.dirty[i];else n[i]=S.trips[i]}
         S.trips=n;
       }
-      persist();state='ok';ok=true;
+      S.cfg.linked=true;persist();state='ok';ok=true;
     }
   }catch(e){state='eNet'}
   clearTimeout(tm);busy=false;render();
@@ -175,40 +230,64 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 
 /* ---------- التنقل ---------- */
 let view='list',cur=null,month=new Date();month.setDate(1);
+const mq=matchMedia('(min-width:1000px)'),wide=()=>mq.matches;mq.onchange=()=>{words();route()};
+let changed=false;const okLeave=()=>!changed||(confirm(t('discard'))&&!(changed=false));
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
 function route(){
   let v=location.hash.slice(1)||'list';
   if(!$('v-'+v)||(v==='form'&&!cur)||(v==='preview'&&!doc))v='list';
   view=v;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
-  const sub=v==='form'||v==='preview';$('back').hidden=!sub;document.querySelector('nav').hidden=sub;
-  document.querySelectorAll('nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(v==='settings')for(const k in S.cfg)if($('c-'+k))$('c-'+k).value=S.cfg[k];
-  scrollTo(0,0);render();
+  const split=wide()&&v==='form';if(split)$('v-list').hidden=false;document.querySelector('main').classList.toggle('split',split);if(v!=='form')changed=false;
+  const sub=v==='form'||v==='preview';$('back').hidden=!sub;$('lang').hidden=sub&&!wide();document.querySelector('nav').hidden=sub&&!wide();
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.go===(split?'list':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(v==='settings'){['lang','biz','phone'].forEach(k=>$('c-'+k).value=S.cfg[k]);$('c-key').value='';keyBox(!S.cfg.linked)}
+  if(!split)scrollTo(0,0);render();
 }
 addEventListener('hashchange',route);
-$('back').onclick=()=>history.back();
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('back').onclick=()=>{if(okLeave())history.back()};
+document.querySelectorAll('nav [data-go]').forEach(b=>b.onclick=()=>{if(okLeave())go(b.dataset.go)});
+let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('install').hidden=!wide()});
+$('install').onclick=()=>{inst.prompt();inst=null;$('install').hidden=true};
+addEventListener('keydown',e=>{if(view!=='form')return;if(e.key==='Escape'&&wide()&&okLeave())leave();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('f').requestSubmit()}});
+addEventListener('beforeunload',e=>{if(changed)e.preventDefault()});
 function words(){
   document.documentElement.lang=S.cfg.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  $('q').placeholder=t('search');$('q').setAttribute('aria-label',t('search'));$('back').setAttribute('aria-label',t('back'));
-  $('mPrev').setAttribute('aria-label',t('prev'));$('mNext').setAttribute('aria-label',t('next'));document.title=t('app');
+  const he=S.cfg.lang==='he';$('lang').textContent=he?'العربية':'עברית';$('lang').lang=he?'ar':'he';$('q').placeholder=t('search');$('q').setAttribute('aria-label',t('search'));$('back').setAttribute('aria-label',t('back'));
+  $('mPrev').setAttribute('aria-label',t('prev'));$('mNext').setAttribute('aria-label',t('next'));document.title=t('app');$('share').textContent=t(wide()?'pdfDown':'share');if(!inst)$('install').hidden=true;
 }
 function render(){
   $('title').textContent=view==='form'?(S.trips[cur.id]?t('edit'):t('newTrip').slice(2)):view==='preview'?t('print'):t('app');
-  badge();if(view==='list')list();if(view==='report')report();
+  badge();if(view==='list'||(view==='form'&&wide()))list();if(view==='report')report();
 }
 
 /* ---------- القائمة ---------- */
 $('mPrev').onclick=()=>{month.setMonth(month.getMonth()-1);list()};
 $('mNext').onclick=()=>{month.setMonth(month.getMonth()+1);list()};
 $('q').oninput=()=>list();
+let sortK='date',sortD=-1,shown=[];
+function table(l,box){
+  const val={date:x=>x.date+(x.time||''),route:x=>[x.from,x.to].filter(Boolean).join(' ← '),total:tot,paid:x=>x.paid?1:0};
+  let cols=[['date'],['time'],['customer'],['route'],['driver','low'],['vehicle','low'],['ref','low'],['qty','low n'],['priceD','low n'],['total','n'],['paid']];
+  const get=k=>val[k]||(x=>k==='priceD'?+x.price:k==='qty'?+x.qty:k.startsWith('+')?(x.extra||{})[k.slice(1)]||'':x[k]||'');
+  S.fields.forEach(f=>cols.splice(-3,0,['+'+f,'low']));
+  const one=l.every(x=>+x.qty===1);cols=cols.filter(([k])=>['date','customer','route','total','paid'].includes(k)||(k==='qty'||k==='priceD'?!one:l.some(x=>get(k)(x)!=='')));
+  const g=get(sortK),d=[...l].sort((a,b)=>{const x=g(a),y=g(b);return(typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))*sortD});
+  const T0=el('table'),h=el('tr'),tb=el('tbody'),th=el('thead');
+  cols.forEach(([k,c])=>{const e=el('th',c),b=el('button','',(k[0]==='+'?k.slice(1):t(k))+(sortK===k?(sortD>0?' ▲':' ▼'):''));b.onclick=()=>{sortD=sortK===k?-sortD:1;sortK=k;render()};e.append(b);h.append(e)});
+  d.forEach(x=>{const r=el('tr',cur&&view==='form'&&cur.id===x.id?'on':'');r.tabIndex=0;
+    cols.forEach(([k,c])=>{let e;if(k==='paid'){e=el('td',c);const b=el('button','pay'+(x.paid?' y':''),x.paid?t('paid'):t('unpaid'));b.onclick=v=>{v.stopPropagation();put({...x,paid:!x.paid})};e.append(b)}
+      else{const v=k==='date'?show(x.date):k==='total'?money(tot(x)):k==='priceD'?money(x.price):get(k)(x);e=el('td',c,v);e.title=v}r.append(e)});
+    const open=()=>{if(okLeave())openForm(x)};r.onclick=open;r.onkeydown=e=>{if(e.key==='Enter'&&e.target===r)open()};tb.append(r)});
+  th.append(h);T0.append(th,tb);const w=el('div','tw');w.append(T0);box.replaceChildren(w);
+}
 function list(){
   const m=iso(month).slice(0,7),q=$('q').value.trim().toLowerCase();
   $('mName').textContent=month.toLocaleDateString(S.cfg.lang==='ar'?'ar-EG-u-nu-latn':'he-IL',{month:'long',year:'numeric'});
-  const l=live().filter(x=>x.date.startsWith(m)&&(!q||[...TEXT,'notes'].some(k=>String(x[k]||'').toLowerCase().includes(q))));
+  const l=live().filter(x=>x.date.startsWith(m)&&(!q||[...[...TEXT,'notes'].map(k=>x[k]),...Object.values(x.extra||{})].some(v=>String(v||'').toLowerCase().includes(q))));
   $('sN').textContent=l.length;$('sT').textContent=money(sumOf(l));$('sU').textContent=money(sumOf(l.filter(x=>!x.paid)));
   const box=$('items');box.replaceChildren();
   if(!l.length)box.append(el('p','empty',q?t('noFind'):t('none')));
+  shown=l;if(wide()){if(l.length)table(l,box);return}
   l.forEach(x=>{
     const c=el('div','trip'),o=el('button','open'),a=el('div','t1');
     a.append(el('span','',x.customer),el('span','',money(tot(x))));
@@ -222,9 +301,9 @@ function list(){
 /* ---------- النموذج ---------- */
 const F=new Proxy({},{get:(_,k)=>$('i-'+k)});
 TEXT.forEach(k=>{
-  const l=el('label');l.htmlFor='i-'+k;l.dataset.t=k;const i=el('input');i.id='i-'+k;i.name=k;
-  $('texts').append(l,i);
-  if(SUGGEST.includes(k)){const c=el('div','chips');c.id='s-'+k;c.hidden=true;$('texts').append(c);i.onfocus=i.oninput=()=>suggest(k)}
+  const w=el('div'),l=el('label');l.htmlFor='i-'+k;l.dataset.t=k;$('texts').append(w);const i=el('input');i.id='i-'+k;i.name=k;
+  w.append(l,i);
+  if(SUGGEST.includes(k)){const c=el('div','chips');c.id='s-'+k;c.hidden=true;w.append(c);i.onfocus=i.oninput=()=>suggest(k)}
 });
 function suggest(k){
   SUGGEST.forEach(o=>{if(o!==k)$('s-'+o).hidden=true});
@@ -232,34 +311,54 @@ function suggest(k){
   live().forEach(x=>src.forEach(s=>{if(x[s])n[x[s]]=(n[x[s]]||0)+1}));
   const c=$('s-'+k),full=Object.keys(n).some(w=>w.toLowerCase()===v);
   const w=Object.keys(n).filter(w=>w.toLowerCase()!==v&&(!v||full||w.toLowerCase().includes(v))).sort((a,b)=>n[b]-n[a]).slice(0,6);
-  c.replaceChildren(...w.map(s=>{const b=el('button','',s);b.type='button';b.onclick=()=>{F[k].value=s;c.hidden=true};return b}));c.hidden=!w.length;
+  c.replaceChildren(...w.map(s=>{const b=el('button','',s);b.type='button';b.onclick=()=>{F[k].value=s;c.hidden=true;changed=true};return b}));c.hidden=!w.length;
 }
 function calc(){$('ft').textContent=money(tot({qty:F.qty.value,price:F.price.value}))}
 F.qty.oninput=F.price.oninput=calc;
+function extras(v){
+  $('extras').replaceChildren(...S.fields.map((f,n)=>{const w=el('div'),h=el('div','fl'),l=el('label','',f),b=el('button','',t('hide')),i=el('input');
+    i.id=l.htmlFor='x-'+n;i.dataset.x=f;i.value=v[f]||'';b.type='button';b.setAttribute('aria-label',t('hide')+' '+f);
+    b.onclick=()=>{if(!confirm(t('hideQ')))return;const c=vals();S.fields=S.fields.filter(q=>q!==f);S.addF=S.addF.filter(q=>q!==f);if(!S.dropF.includes(f))S.dropF.push(f);persist();extras(c);sync()};
+    h.append(l,b);w.append(h,i);return w}));
+  $('fOld').hidden=!(S.cfg.key&&S.cfg.srv2===false&&S.fields.length);
+}
+const vals=()=>Object.fromEntries([...document.querySelectorAll('[data-x]')].map(i=>[i.dataset.x,i.value.trim()]));
+function addField(f){
+  f=f.trim().replace(/\s+/g,' ');if(!f)return $('fName').focus();
+  if(S.fields.includes(f)||f==='__proto__'||[...TEXT,'date','time','qty','priceD','total','paid','notes'].some(k=>T.ar[k]===f||T.he[k]===f))return toast(t('fDup'));
+  const c=vals();S.fields.push(f);S.addF.push(f);S.dropF=S.dropF.filter(q=>q!==f);persist();extras(c);$('fBox').hidden=true;$('fName').value='';
+  document.querySelector('#extras>div:last-child input').focus();sync();
+}
+$('fOpen').onclick=()=>{$('fBox').hidden=!$('fBox').hidden;$('fSug').replaceChildren(...t('sug').filter(f=>!S.fields.includes(f)).map(f=>{const b=el('button','',f);b.type='button';b.onclick=()=>addField(f);return b}));if(!$('fBox').hidden&&wide())$('fName').focus()};
+$('fAdd').onclick=()=>addField($('fName').value);
+$('fName').onkeydown=e=>{if(e.key==='Enter'&&!e.ctrlKey){e.preventDefault();addField(e.target.value)}};
+$('f').addEventListener('input',e=>{if(e.target.id!=='fName')changed=true});
 function openForm(x){
   cur={...x};SUGGEST.forEach(k=>$('s-'+k).hidden=true);
   ['date','time',...TEXT,'qty','price','notes'].forEach(k=>F[k].value=x[k]==null?'':x[k]);
-  F.paid.checked=!!x.paid;$('more').hidden=!S.trips[x.id];calc();go('form');
+  F.paid.checked=!!x.paid;extras(x.extra||{});$('fBox').hidden=true;changed=false;$('v-form').scrollTop=0;$('more').hidden=!S.trips[x.id];calc();go('form');if(wide()&&!S.trips[x.id])F.customer.focus();
 }
-$('new').onclick=()=>{$('toast').hidden=true;
+$('new').onclick=()=>{if(okLeave()){$('toast').hidden=true;fresh()}};
+function fresh(date){
   const l=live().sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))[0]||{},he=S.cfg.lang==='he';
-  openForm({id:uid(),date:iso(new Date()),time:'',item:l.item||(he?'אוטובוס':'باص'),driver:l.driver||'',vehicle:l.vehicle||'',qty:1,price:'',paid:false});
-};
-$('f').onsubmit=e=>{
-  e.preventDefault();
+  openForm({id:uid(),date:date||iso(new Date()),time:'',item:l.item||(he?'אוטובוס':'باص'),driver:l.driver||'',vehicle:l.vehicle||'',qty:1,price:'',paid:false});
+}
+$('saveNew').onclick=()=>save(true);
+$('f').onsubmit=e=>{e.preventDefault();save()};
+function save(more){
   const bad=(k,m)=>{toast(t(m));F[k].focus()};
   if(!F.date.value)return bad('date','needDate');
   if(!F.customer.value.trim())return bad('customer','needCust');
   for(const k of['qty','price'])if(F[k].validity.badInput||+F[k].value<0)return bad(k,'badNum');
   const x={id:cur.id,date:F.date.value,time:F.time.value,qty:+F.qty.value||0,price:+F.price.value||0,paid:F.paid.checked,notes:F.notes.value.trim()};
-  TEXT.forEach(k=>x[k]=F[k].value.trim());
+  TEXT.forEach(k=>x[k]=F[k].value.trim());x.extra={...cur.extra,...vals()};
   month=new Date(+x.date.slice(0,4),+x.date.slice(5,7)-1,1);$('q').value='';
-  toast(t('saved'));put(x);leave();
-};
-function leave(){cur=null;view='list';location.replace('#list')}
+  toast(t('saved'));changed=false;put(x);if(more)fresh(x.date);else leave();
+}
+function leave(){cur=null;changed=false;view='list';location.replace('#list')}
 $('del').onclick=()=>{if(confirm(t('delQ'))){const id=cur.id;leave();toast(t('deleted'));put({id,deleted:true})}};
-$('rep').onclick=()=>{const x=S.trips[cur.id];cur=null;openForm({...x,id:uid(),date:iso(new Date()),paid:false,ref:'',ref2:''});toast(t('repeated'))};
-$('prt').onclick=()=>{doc={type:'trip',list:[S.trips[cur.id]]};preview()};
+$('rep').onclick=()=>{if(!okLeave())return;const x=S.trips[cur.id];cur=null;openForm({...x,id:uid(),date:iso(new Date()),paid:false,ref:'',ref2:''});changed=true;toast(t('repeated'))};
+$('prt').onclick=()=>{if(!okLeave())return;doc={type:'trip',list:[S.trips[cur.id]]};preview()};
 
 /* ---------- الكشف ---------- */
 function monthRange(){const n=new Date();$('rf').value=iso(new Date(n.getFullYear(),n.getMonth(),1));$('rt').value=iso(new Date(n.getFullYear(),n.getMonth()+1,0))}
@@ -268,15 +367,44 @@ function report(){
   const v=$('rc').value,names=[...new Set(live().map(x=>x.customer))].sort((a,b)=>a.localeCompare(b));
   $('rc').replaceChildren(new Option(t('all'),''),...names.map(n=>new Option(n,n)));$('rc').value=names.includes(v)?v:'';
   const l=picked();$('rn').textContent=l.length+' '+t('trips');$('rs').textContent=money(sumOf(l));
+  if(wide())l.length?table(l,$('rItems')):$('rItems').replaceChildren(el('p','empty',t('nothing')));
 }
 ['rc','rf','rt','ru'].forEach(i=>$(i).onchange=report);
 $('rgo').onclick=()=>{const l=picked();if(!l.length)return toast(t('nothing'));doc={type:'report',list:l,cust:$('rc').value,f:$('rf').value,to:$('rt').value};preview()};
-$('csv').onclick=()=>{
-  const l=picked();if(!l.length)return toast(t('nothing'));
-  const q=s=>{s=String(s==null?'':s);if(/^[=+@\-]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},k=['date','time',...TEXT];
-  const rows=[[...k.map(t),t('qty'),t('price'),t('total'),t('paid'),t('notes')].map(q),...l.map(x=>[...k.map(c=>q(c==='date'?show(x.date):x[c])),+x.qty,+x.price,tot(x),q(x.paid?t('yes'):t('no')),q(x.notes)])];
-  give(new File(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],'trips_'+iso(new Date())+'.csv',{type:'text/csv'}));
-};
+$('csv').onclick=()=>excel(picked());
+$('lx').onclick=()=>excel([...shown].reverse());
+$('lp').onclick=()=>{if(!shown.length)return toast(t('nothing'));if(!okLeave())return;const m=iso(month).slice(0,8);doc={type:'report',list:[...shown].reverse(),cust:'',f:m+'01',to:iso(new Date(month.getFullYear(),month.getMonth()+1,0))};preview()};
+function excel(l){
+  if(!l.length)return toast(t('nothing'));
+  const k=['time',...TEXT],n=l.length+1,head=[t('date'),...k.map(t),t('qty'),t('priceD'),t('total'),t('paid'),t('notes'),...S.fields];
+  const rows=l.map((x,i)=>[{d:x.date},...k.map(c=>x[c]||''),+x.qty||0,{m:+x.price||0},{f:'K'+(i+2)+'*L'+(i+2),v:tot(x)},x.paid?t('yes'):t('no'),x.notes||'',...S.fields.map(f=>(x.extra||{})[f]||'')]);
+  rows.push([{b:t('total')},...Array(11).fill(''),{f:'SUM(M2:M'+n+')',v:sumOf(l),b:1}]);
+  const c=[12,8,22,12,18,18,14,20,12,12,8,11,12,9,26];
+  give(new File([xlsx(head,rows,c,n)],'trips_'+l[0].date+'_'+l[l.length-1].date+'.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+const colN=i=>(i>25?String.fromCharCode(64+Math.floor(i/26)):'')+String.fromCharCode(65+i%26);
+function xlsx(head,rows,w,last){
+  const X=s=>String(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),str=(r,s,v)=>'<c r="'+r+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>';
+  const cell=(v,i,r)=>{const a=colN(i)+r;if(v==='')return'';if(typeof v==='number')return'<c r="'+a+'"><v>'+v+'</v></c>';if(typeof v==='string')return str(a,0,v);
+    if(v.f)return'<c r="'+a+'" s="'+(v.b?4:3)+'"><f>'+v.f+'</f><v>'+v.v+'</v></c>';if('m'in v)return'<c r="'+a+'" s="3"><v>'+v.m+'</v></c>';if(v.b)return str(a,5,v.b);
+    const d=Date.parse(v.d+'T00:00:00Z');return isNaN(d)?str(a,0,v.d||''):'<c r="'+a+'" s="2"><v>'+(d/864e5+25569)+'</v></c>'};
+  const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',M='http://schemas.openxmlformats.org/',O=M+'officeDocument/2006/relationships',P=M+'package/2006/',N=M+'spreadsheetml/2006/main',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  return zip({
+  '[Content_Types].xml':H+'<Types xmlns="'+P+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+ct+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+ct+'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="'+ct+'styles+xml"/></Types>',
+  '_rels/.rels':H+'<Relationships xmlns="'+P+'relationships"><Relationship Id="rId1" Type="'+O+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+  'xl/workbook.xml':H+'<workbook xmlns="'+N+'" xmlns:r="'+O+'"><sheets><sheet name="'+X(t('trips'))+'" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  'xl/_rels/workbook.xml.rels':H+'<Relationships xmlns="'+P+'relationships"><Relationship Id="rId1" Type="'+O+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+O+'/styles" Target="styles.xml"/></Relationships>',
+  'xl/styles.xml':H+'<styleSheet xmlns="'+N+'"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF6B60D"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf numFmtId="4" applyNumberFormat="1"/><xf numFmtId="4" fontId="1" applyNumberFormat="1" applyFont="1"/><xf fontId="1" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+  'xl/worksheets/sheet1.xml':H+'<worksheet xmlns="'+N+'"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+head.map((_,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(w[i]||18)+'" customWidth="1"/>').join('')+'</cols><sheetData><row r="1">'+head.map((h,i)=>str(colN(i)+1,1,h)).join('')+'</row>'+rows.map((r,i)=>'<row r="'+(i+2)+'">'+r.map((v,j)=>cell(v,j,i+2)).join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:'+colN(head.length-1)+last+'"/></worksheet>'});
+}
+function zip(files){
+  const tb=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?n>>>1^0xedb88320:n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let off=0,dl=0,cnt=0;
+  const hd=(sig,f)=>{const b=new Uint8Array(f.reduce((a,x)=>a+x[0],4)),v=new DataView(b.buffer);v.setUint32(0,sig,true);let o=4;f.forEach(([n,x])=>{n===2?v.setUint16(o,x,true):v.setUint32(o,x,true);o+=n});return b};
+  for(const n in files){const d=E.encode(files[n]),m=E.encode(n);let c=~0;for(const x of d)c=tb[(c^x)&255]^c>>>8;c=~c>>>0;
+    const f=[[2,20],[2,0x800],[2,0],[2,0],[2,0x21],[4,c],[4,d.length],[4,d.length],[2,m.length],[2,0]],a=hd(0x04034b50,f),z=hd(0x02014b50,[[2,20],...f,[2,0],[2,0],[2,0],[4,0],[4,off]]);
+    out.push(a,m,d);dir.push(z,m);off+=a.length+m.length+d.length;dl+=z.length+m.length;cnt++}
+  return new Blob([...out,...dir,hd(0x06054b50,[[2,0],[2,0],[2,cnt],[2,cnt],[4,dl],[4,off],[2,0]])]);
+}
 async function give(file){
   if(/iP(hone|ad)|Android/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
   const a=el('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
@@ -308,11 +436,11 @@ function txt(g,s,x,y,size,b,al='right',max){
 function wrap(g,s,max){const o=[];String(s||'').split('\n').forEach(p=>{let l='';p.split(' ').forEach(w=>{while(g.measureText(w).width>max){let n=w.length;while(n>1&&g.measureText(w.slice(0,n)).width>max)n--;if(l){o.push(l);l=''}o.push(w.slice(0,n));w=w.slice(n)}const k=l?l+' '+w:w;if(g.measureText(k).width>max){o.push(l);l=w}else l=k});o.push(l)});return o}
 function drawTrip(D){
   const x=doc.list[0],pages=[];let[c,g]=paper(D,D.dTrip);pages.push(c);let y=260;
-  const rows=[['date',show(x.date)],['time',x.time],...TEXT.map(k=>[k,x[k]]),['qty',x.qty],['priceD',money(x.price)],['paid',x.paid?D.yes:D.no],['notes',x.notes]];
-  rows.filter(r=>r[1]!==''&&r[1]!=null).forEach(([k,v])=>{
+  const rows=[['date',show(x.date)],['time',x.time],...TEXT.map(k=>[k,x[k]]),['qty',x.qty],['priceD',money(x.price)],['paid',x.paid?D.yes:D.no],...S.fields.map(f=>[f,(x.extra||{})[f],1]),['notes',x.notes]];
+  rows.filter(r=>r[1]!==''&&r[1]!=null).forEach(([k,v,raw])=>{
     font(g,32,0);wrap(g,v,W-2*M-300).forEach((s,i)=>{
       if(y>H-160){[c,g]=paper(D,D.dTrip);pages.push(c);y=260}
-      if(!i)txt(g,D[k],W-M,y,32,1);txt(g,s,W-M-300,y,32);y+=46});
+      if(!i)txt(g,raw?k:D[k],W-M,y,32,1,'right',285);txt(g,s,W-M-300,y,32);y+=46});
     line(g,y-18,1,'#c9d0d9');y+=26});
   if(y>H-300){[c,g]=paper(D,D.dTrip);pages.push(c);y=260}
   g.fillStyle='#fff3cf';g.fillRect(M,y,W-2*M,100);txt(g,D.total,W-M-24,y+66,42,1);txt(g,money(tot(x)),M+24,y+66,42,1,'left');
@@ -347,17 +475,19 @@ function toPdf(imgs){
 }
 
 /* ---------- الإعدادات ---------- */
-$('c-lang').onchange=()=>{S.cfg.lang=$('c-lang').value;persist();words();render()};
+function keyBox(on){$('keyBox').hidden=!on;$('linked').hidden=on}
+$('rekey').onclick=()=>{keyBox(true);$('c-key').focus()};
+function setLang(l){S.cfg.lang=$('c-lang').value=l;persist();words();render()}
+$('c-lang').onchange=()=>setLang($('c-lang').value);
+$('lang').onclick=()=>setLang(S.cfg.lang==='ar'?'he':'ar');
 $('c-save').onclick=async()=>{
-  const url=$('c-url').value.trim(),key=$('c-key').value.trim();
-  if(url&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)&&!/^http:\/\/localhost/.test(url))return toast(t('badUrl'),5000);
-  if(url!==S.cfg.url)live().forEach(x=>S.dirty[x.id]=S.dirty[x.id]||x.updated||'1');
-  Object.assign(S.cfg,{url,key,biz:$('c-biz').value.trim(),phone:$('c-phone').value.trim()});persist();render();
-  if(!url||!key)return toast(t('savedLocal'));
-  $('c-save').disabled=true;const ok=await sync();$('c-save').disabled=false;toast(ok?t('connected'):t(state[0]==='e'?state:'syncing'),5000);
+  const k=$('c-key').value.trim();if(k){S.cfg.key=k;S.cfg.linked=false}
+  Object.assign(S.cfg,{biz:$('c-biz').value.trim(),phone:$('c-phone').value.trim()});persist();render();
+  if(!S.cfg.key)return toast(t('savedLocal'));
+  $('c-save').disabled=true;const ok=await sync();$('c-save').disabled=false;keyBox(!S.cfg.linked);$('c-key').value='';toast(ok?t('connected'):t(state[0]==='e'?state:'syncing'),5000);
 };
 
-words();monthRange();route();sync();
+words();monthRange();if(!S.cfg.key&&!location.hash)location.replace('#settings');route();sync();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
