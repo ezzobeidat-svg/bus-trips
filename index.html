@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رحلاتي</title>
+<meta name="theme-color" content="#1c2636">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رحلاتي">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light;--ink:#1c2636;--mute:#5b6675;--line:#d5dae1;--bg:#eef1f4;--card:#fff;--bus:#f6b60d;--ok:#17704a;--bad:#b3261e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+header{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header h1{font-size:22px;margin:0;flex:1}
+header button{min-height:44px;min-width:44px;border-radius:10px;padding:0 10px}
+#sync{font-size:15px;display:flex;align-items:center;gap:8px;background:#ffffff1c}
+#sync i{width:10px;height:10px;border-radius:50%;background:var(--bus);flex:none}
+#sync.ok i{background:#4fd08f}#sync.err i{background:#ff7b70}
+main{max-width:640px;margin:0 auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;min-height:62px;font-size:16px;color:var(--mute);border-top:4px solid transparent}
+nav button[aria-current=page]{color:var(--ink);font-weight:700;border-color:var(--bus)}
+.main{display:block;width:100%;min-height:58px;border-radius:14px;background:var(--bus);font-weight:700;font-size:20px;padding:8px 16px}
+.main:disabled{opacity:.6}
+.sec{min-height:52px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);padding:8px 14px;font-weight:600}
+.danger{color:var(--bad)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.month{display:flex;align-items:center;justify-content:space-between;margin:18px 0 6px}
+.month b{font-size:20px}
+.month button{width:52px;height:48px;font-size:26px}
+.sum{display:flex;background:var(--card);border-radius:14px;margin-bottom:12px}
+.sum div{flex:1;padding:12px 6px;text-align:center}
+.sum b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.sum span{font-size:15px;color:var(--mute)}
+input,select,textarea{width:100%;min-height:54px;border:1.5px solid #8e99a8;border-radius:12px;background:#fff;padding:10px 12px;-webkit-appearance:none;appearance:none}
+textarea{min-height:84px;resize:vertical}
+label,.lab{display:block;font-weight:600;margin:14px 0 5px}
+.hint{color:var(--mute);font-size:16px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{background:#fff3cf;border-radius:10px;min-height:46px;padding:6px 14px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.trip{background:var(--card);border-radius:14px;margin-top:10px;display:flex;align-items:stretch}
+.trip .open{flex:1;min-width:0;text-align:start;padding:12px 14px}
+.trip .t1{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.trip .t1 span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.trip .t2{color:var(--mute);font-size:16px}
+.trip .pay{width:84px;font-size:15px;font-weight:600;border-inline-start:1px solid var(--line);color:var(--bad)}
+.trip .pay.y{color:var(--ok)}
+.empty{text-align:center;color:var(--mute);padding:40px 16px}
+.total{display:flex;justify-content:space-between;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:700;margin:16px 0}
+.check{display:flex;align-items:center;gap:12px;min-height:54px;margin:8px 0}
+.check input{width:30px;height:30px;min-height:0;padding:0;flex:none;-webkit-appearance:auto;appearance:auto;accent-color:var(--ok)}
+.pages img{width:100%;display:block;background:#fff;border:1px solid var(--line);margin-top:14px}
+#toast{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom));margin:auto;max-width:600px;background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;text-align:center;z-index:9}
+#printArea{display:none}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}body>*{display:none!important}#printArea{display:block!important}#printArea img{width:210mm;height:296mm;display:block;break-after:page}#printArea img:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<header><button id="back" hidden aria-label="رجوع">➜</button><h1 id="title"></h1><button id="sync"><i></i><span></span></button></header>
+<main>
+<section id="v-list">
+  <button class="main" id="new" data-t="newTrip"></button>
+  <div class="month"><button id="mPrev">›</button><b id="mName"></b><button id="mNext">‹</button></div>
+  <div class="sum"><div><b id="sN"></b><span data-t="trips"></span></div><div><b id="sT"></b><span data-t="total"></span></div><div><b id="sU"></b><span data-t="unpaid"></span></div></div>
+  <input id="q" type="search">
+  <div id="items"></div>
+</section>
+<section id="v-form" hidden>
+  <form id="f" autocomplete="off" novalidate>
+    <div class="row"><div><label for="i-date" data-t="date"></label><input id="i-date" name="date" type="date"></div><div><label for="i-time" data-t="time"></label><input id="i-time" name="time" type="time"></div></div>
+    <div id="texts"></div>
+    <div class="row"><div><label for="i-qty" data-t="qty"></label><input id="i-qty" name="qty" type="number" inputmode="decimal" min="0" step="any"></div><div><label for="i-price" data-t="price"></label><input id="i-price" name="price" type="number" inputmode="decimal" min="0" step="any"></div></div>
+    <div class="total"><span data-t="total"></span><span id="ft"></span></div>
+    <label class="check"><input type="checkbox" id="i-paid" name="paid"><span data-t="paidQ"></span></label>
+    <label for="i-notes" data-t="notes"></label><textarea id="i-notes" name="notes"></textarea>
+    <button class="main" style="margin-top:16px" data-t="save"></button>
+  </form>
+  <div id="more" hidden><div class="row" style="margin-top:12px"><button class="sec" id="rep" data-t="repeat"></button><button class="sec" id="prt" data-t="print"></button></div>
+  <button class="sec danger" id="del" style="width:100%;margin-top:12px" data-t="del"></button></div>
+</section>
+<section id="v-report" hidden>
+  <label for="rc" data-t="customer"></label><select id="rc"></select>
+  <div class="row"><div><label for="rf" data-t="fromDate"></label><input id="rf" type="date"></div><div><label for="rt" data-t="toDate"></label><input id="rt" type="date"></div></div>
+  <label class="check"><input type="checkbox" id="ru"><span data-t="onlyUnpaid"></span></label>
+  <div class="total"><span id="rn"></span><span id="rs"></span></div>
+  <button class="main" id="rgo" data-t="showReport"></button>
+  <button class="sec" id="csv" style="width:100%;margin-top:12px" data-t="csv"></button>
+</section>
+<section id="v-preview" hidden>
+  <div class="row"><button class="main" id="share" data-t="share"></button><button class="sec" id="doPrint" data-t="print"></button></div>
+  <label for="dl" data-t="docLang"></label><select id="dl"><option value="he">עברית</option><option value="ar">العربية</option></select>
+  <div class="pages" id="pages"></div>
+</section>
+<section id="v-settings" hidden>
+  <label for="c-lang" data-t="lang"></label><select id="c-lang"><option value="ar">العربية</option><option value="he">עברית</option></select>
+  <label for="c-biz" data-t="biz"></label><input id="c-biz">
+  <label for="c-phone" data-t="phone"></label><input id="c-phone" type="tel" dir="ltr">
+  <label for="c-url" data-t="url"></label><input id="c-url" type="url" dir="ltr" placeholder="https://script.google.com/…/exec">
+  <label for="c-key" data-t="key"></label><input id="c-key" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <p class="hint" data-t="setHint"></p>
+  <button class="main" id="c-save" data-t="saveTest"></button>
+</section>
+</main>
+<nav><button data-go="list" data-t="navList"></button><button data-go="report" data-t="navReport"></button><button data-go="settings" data-t="navSet"></button></nav>
+<div id="toast" role="status" hidden></div>
+<div id="printArea"></div>
+<script>
+'use strict';
+const T={
+ar:{app:'رحلاتي',newTrip:'+ رحلة جديدة',edit:'تفاصيل الرحلة',trips:'رحلات',total:'المجموع',unpaid:'غير مدفوع',search:'بحث: زبون، مكان، مركبة…',date:'التاريخ',time:'الساعة',customer:'الزبون',item:'البند',from:'من مكان',to:'إلى مكان',driver:'السائق',vehicle:'المركبة',ref:'رقم المرجع',ref2:'رقم مرجع 2',qty:'الكمية',price:'السعر (₪)',paidQ:'تم الدفع',paid:'مدفوع',notes:'ملاحظات',save:'حفظ الرحلة',repeat:'تكرار الرحلة',print:'طباعة',del:'حذف الرحلة',delQ:'حذف هذه الرحلة نهائيًا؟',fromDate:'من تاريخ',toDate:'إلى تاريخ',onlyUnpaid:'غير المدفوعة فقط',showReport:'عرض الكشف',csv:'تنزيل ملف لـ Excel',share:'إرسال PDF',docLang:'لغة الورقة',lang:'لغة التطبيق',biz:'الاسم الذي يظهر على الورقة',phone:'هاتف',url:'رابط الجدول',key:'رمز الدخول',setHint:'بدون رابط ورمز تُحفظ الرحلات على هذا الهاتف فقط.',saveTest:'حفظ وفحص الاتصال',navList:'الرحلات',navReport:'كشف وطباعة',navSet:'الإعدادات',all:'كل الزبائن',none:'لا توجد رحلات في هذا الشهر',noFind:'لا توجد نتائج',saved:'تم حفظ الرحلة',deleted:'تم حذف الرحلة',needDate:'اختر التاريخ',needCust:'اكتب اسم الزبون',badNum:'أدخل رقمًا صحيحًا في الكمية والسعر',local:'على الهاتف فقط',ok:'محفوظ بالجدول',wait:'بانتظار الإرسال',syncing:'جارٍ الإرسال…',eKey:'رمز الدخول غير صحيح',eNet:'لا يوجد اتصال بالجدول. الرحلات محفوظة على الهاتف وستُرسل لاحقًا.',connected:'الاتصال يعمل، والجدول جاهز',savedLocal:'تم الحفظ. الرحلات على هذا الهاتف فقط.',badUrl:'الرابط يجب أن يبدأ بـ https://script.google.com وينتهي بـ exec',full:'تعذّر الحفظ على هذا الهاتف. لا تغلق التطبيق قبل إرسال الرحلات.',preparing:'جارٍ التحضير…',repeated:'نسخة جديدة بتاريخ اليوم. راجعها ثم احفظ.',dTrip:'تفاصيل رحلة',dReport:'كشف رحلات',period:'الفترة',page:'صفحة',sum:'المجموع الكلي',yes:'نعم',no:'لا',route:'المسار',sign:'التوقيع',nothing:'لا توجد رحلات لعرضها',back:'رجوع',prev:'الشهر السابق',next:'الشهر التالي',priceD:'السعر'},
+he:{app:'הנסיעות שלי',newTrip:'+ נסיעה חדשה',edit:'פרטי נסיעה',trips:'נסיעות',total:'סה"כ',unpaid:'לא שולם',search:'חיפוש: לקוח, מקום, רכב…',date:'תאריך',time:'שעה',customer:'לקוח',item:'פריט',from:'ממקום',to:'למקום',driver:'נהג',vehicle:'רכב',ref:'אסמכתא',ref2:'אסמכתא 2',qty:'כמות',price:'מחיר (₪)',paidQ:'שולם',paid:'שולם',notes:'הערות',save:'שמירת נסיעה',repeat:'שכפול נסיעה',print:'הדפסה',del:'מחיקת נסיעה',delQ:'למחוק את הנסיעה לצמיתות?',fromDate:'מתאריך',toDate:'עד תאריך',onlyUnpaid:'רק נסיעות שלא שולמו',showReport:'הצגת דוח',csv:'הורדת קובץ ל-Excel',share:'שליחת PDF',docLang:'שפת המסמך',lang:'שפת האפליקציה',biz:'השם שיופיע על המסמך',phone:'טלפון',url:'קישור לגיליון',key:'קוד כניסה',setHint:'ללא קישור וקוד הנסיעות נשמרות בטלפון הזה בלבד.',saveTest:'שמירה ובדיקת חיבור',navList:'נסיעות',navReport:'דוח והדפסה',navSet:'הגדרות',all:'כל הלקוחות',none:'אין נסיעות בחודש זה',noFind:'אין תוצאות',saved:'הנסיעה נשמרה',deleted:'הנסיעה נמחקה',needDate:'יש לבחור תאריך',needCust:'יש למלא שם לקוח',badNum:'יש להזין מספר תקין בכמות ובמחיר',local:'בטלפון בלבד',ok:'נשמר בגיליון',wait:'ממתין לשליחה',syncing:'שולח…',eKey:'קוד הכניסה שגוי',eNet:'אין חיבור לגיליון. הנסיעות שמורות בטלפון ויישלחו בהמשך.',connected:'החיבור תקין והגיליון מוכן',savedLocal:'נשמר. הנסיעות בטלפון הזה בלבד.',badUrl:'הקישור צריך להתחיל ב-https://script.google.com ולהסתיים ב-exec',full:'השמירה בטלפון נכשלה. אין לסגור את האפליקציה לפני שליחת הנסיעות.',preparing:'בהכנה…',repeated:'עותק חדש בתאריך היום. יש לבדוק ולשמור.',dTrip:'פרטי נסיעה',dReport:'פירוט נסיעות',period:'תקופה',page:'עמוד',sum:'סה"כ כללי',yes:'כן',no:'לא',route:'מסלול',sign:'חתימה',nothing:'אין נסיעות להצגה',back:'חזרה',prev:'החודש הקודם',next:'החודש הבא',priceD:'מחיר'}};
+const TEXT=['customer','item','from','to','driver','vehicle','ref','ref2'],SUGGEST=TEXT.slice(0,6);
+const $=id=>document.getElementById(id),KEY='bus-trips-v1';
+let S={trips:{},dirty:{},cfg:{lang:'ar',url:'',key:'',biz:'',phone:''}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.trips)S={...S,...o,cfg:{...S.cfg,...o.cfg}}}catch(e){}
+const t=k=>T[S.cfg.lang][k];
+let toastT;function toast(m,ms=3200){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,ms)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast(t('full'),7000);return false}}
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const show=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split('-').reverse().join('/'):d;
+const money=n=>(+n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})+' ₪';
+const tot=x=>Math.round((+x.qty||0)*(+x.price||0)*100)/100;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const live=()=>Object.values(S.trips).filter(x=>!x.deleted).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+const sumOf=l=>l.reduce((s,x)=>s+tot(x),0);
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+/* ---------- المزامنة ---------- */
+let busy=false,again=false,state='';
+function put(x){x.updated=new Date().toISOString();S.trips[x.id]=x;S.dirty[x.id]=x.updated;persist();render();sync()}
+async function sync(){
+  const{url,key}=S.cfg;if(!url||!key){state='local';badge();return false}
+  if(busy){again=true;return false}
+  busy=true;state='syncing';badge();
+  const sent={...S.dirty},ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),40000);let ok=false;
+  try{
+    const r=await fetch(url,{method:'POST',body:JSON.stringify({key,trips:Object.keys(sent).map(i=>S.trips[i])}),signal:ctl.signal});
+    const j=await r.json();
+    if(!j.ok){state=j.error==='key'?'eKey':'eNet'}
+    else if(S.cfg.url!==url){again=true}
+    else{
+      const kept=Object.values(S.trips).filter(x=>!x.deleted&&!sent[x.id]);
+      if(!j.trips.length&&kept.length){kept.forEach(x=>S.dirty[x.id]=S.dirty[x.id]||x.updated);again=true} // جدول فارغ: نعيد رفع ما على الهاتف
+      else{
+        const n={};j.trips.forEach(x=>n[x.id]=x);
+        for(const i in S.dirty){if(S.dirty[i]===sent[i])delete S.dirty[i];else n[i]=S.trips[i]}
+        S.trips=n;
+      }
+      persist();state='ok';ok=true;
+    }
+  }catch(e){state='eNet'}
+  clearTimeout(tm);busy=false;render();
+  if(again){again=false;return sync()}
+  return ok;
+}
+function badge(){
+  const n=Object.keys(S.dirty).length,b=$('sync'),off=!S.cfg.url||!S.cfg.key;
+  b.className=off?'':state==='ok'&&!n?'ok':state[0]==='e'?'err':'';
+  b.lastChild.textContent=off?t('local'):state==='syncing'?t('syncing'):state==='eKey'?t('eKey'):n?t('wait')+' '+n:state==='eNet'?t('wait'):t('ok');
+}
+$('sync').onclick=async()=>{if(!S.cfg.url||!S.cfg.key)return go('settings');if(!await sync()&&state[0]==='e')toast(t(state),5000)};
+addEventListener('online',()=>sync());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+
+/* ---------- التنقل ---------- */
+let view='list',cur=null,month=new Date();month.setDate(1);
+function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
+function route(){
+  let v=location.hash.slice(1)||'list';
+  if(!$('v-'+v)||(v==='form'&&!cur)||(v==='preview'&&!doc))v='list';
+  view=v;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
+  const sub=v==='form'||v==='preview';$('back').hidden=!sub;document.querySelector('nav').hidden=sub;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(v==='settings')for(const k in S.cfg)if($('c-'+k))$('c-'+k).value=S.cfg[k];
+  scrollTo(0,0);render();
+}
+addEventListener('hashchange',route);
+$('back').onclick=()=>history.back();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function words(){
+  document.documentElement.lang=S.cfg.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('q').placeholder=t('search');$('q').setAttribute('aria-label',t('search'));$('back').setAttribute('aria-label',t('back'));
+  $('mPrev').setAttribute('aria-label',t('prev'));$('mNext').setAttribute('aria-label',t('next'));document.title=t('app');
+}
+function render(){
+  $('title').textContent=view==='form'?(S.trips[cur.id]?t('edit'):t('newTrip').slice(2)):view==='preview'?t('print'):t('app');
+  badge();if(view==='list')list();if(view==='report')report();
+}
+
+/* ---------- القائمة ---------- */
+$('mPrev').onclick=()=>{month.setMonth(month.getMonth()-1);list()};
+$('mNext').onclick=()=>{month.setMonth(month.getMonth()+1);list()};
+$('q').oninput=()=>list();
+function list(){
+  const m=iso(month).slice(0,7),q=$('q').value.trim().toLowerCase();
+  $('mName').textContent=month.toLocaleDateString(S.cfg.lang==='ar'?'ar-EG-u-nu-latn':'he-IL',{month:'long',year:'numeric'});
+  const l=live().filter(x=>x.date.startsWith(m)&&(!q||[...TEXT,'notes'].some(k=>String(x[k]||'').toLowerCase().includes(q))));
+  $('sN').textContent=l.length;$('sT').textContent=money(sumOf(l));$('sU').textContent=money(sumOf(l.filter(x=>!x.paid)));
+  const box=$('items');box.replaceChildren();
+  if(!l.length)box.append(el('p','empty',q?t('noFind'):t('none')));
+  l.forEach(x=>{
+    const c=el('div','trip'),o=el('button','open'),a=el('div','t1');
+    a.append(el('span','',x.customer),el('span','',money(tot(x))));
+    o.append(a,el('div','t2',[x.from,x.to].filter(Boolean).join(' ← ')),el('div','t2',[show(x.date),x.time,x.vehicle].filter(Boolean).join('  ·  ')));
+    o.onclick=()=>openForm(x);
+    const p=el('button','pay'+(x.paid?' y':''),x.paid?t('paid'):t('unpaid'));p.setAttribute('aria-pressed',!!x.paid);
+    p.onclick=()=>put({...x,paid:!x.paid});c.append(o,p);box.append(c);
+  });
+}
+
+/* ---------- النموذج ---------- */
+const F=new Proxy({},{get:(_,k)=>$('i-'+k)});
+TEXT.forEach(k=>{
+  const l=el('label');l.htmlFor='i-'+k;l.dataset.t=k;const i=el('input');i.id='i-'+k;i.name=k;
+  $('texts').append(l,i);
+  if(SUGGEST.includes(k)){const c=el('div','chips');c.id='s-'+k;c.hidden=true;$('texts').append(c);i.onfocus=i.oninput=()=>suggest(k)}
+});
+function suggest(k){
+  SUGGEST.forEach(o=>{if(o!==k)$('s-'+o).hidden=true});
+  const v=F[k].value.trim().toLowerCase(),n={},src=k==='from'||k==='to'?['from','to']:[k];
+  live().forEach(x=>src.forEach(s=>{if(x[s])n[x[s]]=(n[x[s]]||0)+1}));
+  const c=$('s-'+k),full=Object.keys(n).some(w=>w.toLowerCase()===v);
+  const w=Object.keys(n).filter(w=>w.toLowerCase()!==v&&(!v||full||w.toLowerCase().includes(v))).sort((a,b)=>n[b]-n[a]).slice(0,6);
+  c.replaceChildren(...w.map(s=>{const b=el('button','',s);b.type='button';b.onclick=()=>{F[k].value=s;c.hidden=true};return b}));c.hidden=!w.length;
+}
+function calc(){$('ft').textContent=money(tot({qty:F.qty.value,price:F.price.value}))}
+F.qty.oninput=F.price.oninput=calc;
+function openForm(x){
+  cur={...x};SUGGEST.forEach(k=>$('s-'+k).hidden=true);
+  ['date','time',...TEXT,'qty','price','notes'].forEach(k=>F[k].value=x[k]==null?'':x[k]);
+  F.paid.checked=!!x.paid;$('more').hidden=!S.trips[x.id];calc();go('form');
+}
+$('new').onclick=()=>{$('toast').hidden=true;
+  const l=live().sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))[0]||{},he=S.cfg.lang==='he';
+  openForm({id:uid(),date:iso(new Date()),time:'',item:l.item||(he?'אוטובוס':'باص'),driver:l.driver||'',vehicle:l.vehicle||'',qty:1,price:'',paid:false});
+};
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const bad=(k,m)=>{toast(t(m));F[k].focus()};
+  if(!F.date.value)return bad('date','needDate');
+  if(!F.customer.value.trim())return bad('customer','needCust');
+  for(const k of['qty','price'])if(F[k].validity.badInput||+F[k].value<0)return bad(k,'badNum');
+  const x={id:cur.id,date:F.date.value,time:F.time.value,qty:+F.qty.value||0,price:+F.price.value||0,paid:F.paid.checked,notes:F.notes.value.trim()};
+  TEXT.forEach(k=>x[k]=F[k].value.trim());
+  month=new Date(+x.date.slice(0,4),+x.date.slice(5,7)-1,1);$('q').value='';
+  toast(t('saved'));put(x);leave();
+};
+function leave(){cur=null;view='list';location.replace('#list')}
+$('del').onclick=()=>{if(confirm(t('delQ'))){const id=cur.id;leave();toast(t('deleted'));put({id,deleted:true})}};
+$('rep').onclick=()=>{const x=S.trips[cur.id];cur=null;openForm({...x,id:uid(),date:iso(new Date()),paid:false,ref:'',ref2:''});toast(t('repeated'))};
+$('prt').onclick=()=>{doc={type:'trip',list:[S.trips[cur.id]]};preview()};
+
+/* ---------- الكشف ---------- */
+function monthRange(){const n=new Date();$('rf').value=iso(new Date(n.getFullYear(),n.getMonth(),1));$('rt').value=iso(new Date(n.getFullYear(),n.getMonth()+1,0))}
+function picked(){return live().filter(x=>(!$('rc').value||x.customer===$('rc').value)&&(!$('rf').value||x.date>=$('rf').value)&&(!$('rt').value||x.date<=$('rt').value)&&(!$('ru').checked||!x.paid)).reverse()}
+function report(){
+  const v=$('rc').value,names=[...new Set(live().map(x=>x.customer))].sort((a,b)=>a.localeCompare(b));
+  $('rc').replaceChildren(new Option(t('all'),''),...names.map(n=>new Option(n,n)));$('rc').value=names.includes(v)?v:'';
+  const l=picked();$('rn').textContent=l.length+' '+t('trips');$('rs').textContent=money(sumOf(l));
+}
+['rc','rf','rt','ru'].forEach(i=>$(i).onchange=report);
+$('rgo').onclick=()=>{const l=picked();if(!l.length)return toast(t('nothing'));doc={type:'report',list:l,cust:$('rc').value,f:$('rf').value,to:$('rt').value};preview()};
+$('csv').onclick=()=>{
+  const l=picked();if(!l.length)return toast(t('nothing'));
+  const q=s=>{s=String(s==null?'':s);if(/^[=+@\-]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},k=['date','time',...TEXT];
+  const rows=[[...k.map(t),t('qty'),t('price'),t('total'),t('paid'),t('notes')].map(q),...l.map(x=>[...k.map(c=>q(c==='date'?show(x.date):x[c])),+x.qty,+x.price,tot(x),q(x.paid?t('yes'):t('no')),q(x.notes)])];
+  give(new File(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],'trips_'+iso(new Date())+'.csv',{type:'text/csv'}));
+};
+async function give(file){
+  if(/iP(hone|ad)|Android/.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=el('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+}
+
+/* ---------- الورقة: رسم A4 ثم PDF ---------- */
+let doc=null,pdf=null;const W=1240,H=1754,M=60;
+function preview(){$('dl').value=S.cfg.doc||'he';build();go('preview')}
+$('dl').onchange=()=>{S.cfg.doc=$('dl').value;persist();build()};
+function build(){
+  const imgs=(doc.type==='trip'?drawTrip:drawReport)(T[$('dl').value]).map(c=>c.toDataURL('image/jpeg',.9));
+  const mk=()=>imgs.map(s=>{const i=new Image();i.src=s;i.alt='';return i});
+  $('pages').replaceChildren(...mk());$('printArea').replaceChildren(...mk());
+  pdf=new File([toPdf(imgs)],(doc.type==='trip'?'trip_'+doc.list[0].date:'report_'+(doc.f||iso(new Date())))+'.pdf',{type:'application/pdf'});
+}
+$('share').onclick=()=>give(pdf);
+$('doPrint').onclick=()=>print();
+function paper(D,title){
+  const c=el('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.direction='rtl';g.textBaseline='alphabetic';g.fillStyle='#f6b60d';g.fillRect(0,0,W,22);
+  txt(g,title,W-M,130,52,1);if(S.cfg.biz)txt(g,S.cfg.biz,M,115,32,1,'left',480);if(S.cfg.phone)txt(g,'\u2066'+S.cfg.phone+'\u2069',M,158,26,0,'left',480);
+  line(g,190,3);return[c,g];
+}
+function line(g,y,w=1,col='#1c2636'){g.fillStyle=col;g.fillRect(M,y,W-2*M,w)}
+const font=(g,s,b)=>g.font=(b?'700 ':'400 ')+s+'px system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
+function txt(g,s,x,y,size,b,al='right',max){
+  font(g,size,b);g.fillStyle='#1c2636';g.textAlign=al;s=String(s==null?'':s);
+  if(max&&g.measureText(s).width>max){while(s&&g.measureText(s+'…').width>max)s=s.slice(0,-1);s+='…'}g.fillText(s,x,y)}
+function wrap(g,s,max){const o=[];String(s||'').split('\n').forEach(p=>{let l='';p.split(' ').forEach(w=>{while(g.measureText(w).width>max){let n=w.length;while(n>1&&g.measureText(w.slice(0,n)).width>max)n--;if(l){o.push(l);l=''}o.push(w.slice(0,n));w=w.slice(n)}const k=l?l+' '+w:w;if(g.measureText(k).width>max){o.push(l);l=w}else l=k});o.push(l)});return o}
+function drawTrip(D){
+  const x=doc.list[0],pages=[];let[c,g]=paper(D,D.dTrip);pages.push(c);let y=260;
+  const rows=[['date',show(x.date)],['time',x.time],...TEXT.map(k=>[k,x[k]]),['qty',x.qty],['priceD',money(x.price)],['paid',x.paid?D.yes:D.no],['notes',x.notes]];
+  rows.filter(r=>r[1]!==''&&r[1]!=null).forEach(([k,v])=>{
+    font(g,32,0);wrap(g,v,W-2*M-300).forEach((s,i)=>{
+      if(y>H-160){[c,g]=paper(D,D.dTrip);pages.push(c);y=260}
+      if(!i)txt(g,D[k],W-M,y,32,1);txt(g,s,W-M-300,y,32);y+=46});
+    line(g,y-18,1,'#c9d0d9');y+=26});
+  if(y>H-300){[c,g]=paper(D,D.dTrip);pages.push(c);y=260}
+  g.fillStyle='#fff3cf';g.fillRect(M,y,W-2*M,100);txt(g,D.total,W-M-24,y+66,42,1);txt(g,money(tot(x)),M+24,y+66,42,1,'left');
+  txt(g,D.sign+': ____________________',M,H-120,30,0,'left');return pages;
+}
+function drawReport(D){
+  const one=doc.cust,cols=[['date',160],...(one?[]:[['customer',195]]),['route',one?435:265],['vehicle',215],['qty',85],['priceD',one?110:95],['total',one?115:105]];
+  const per=24,n=Math.ceil(doc.list.length/per),out=[];
+  for(let p=0;p<n;p++){
+    const[c,g]=paper(D,D.dReport);let y=240;
+    if(one){txt(g,D.customer+': '+one,W-M,y,32,1,'right',W-2*M);y+=48}
+    txt(g,D.period+': '+[show(doc.f),show(doc.to)].filter(Boolean).join(' – '),W-M,y,28);y+=34;
+    g.fillStyle='#fff3cf';g.fillRect(M,y,W-2*M,50);let x=W-M;
+    cols.forEach(([k,w])=>{txt(g,D[k],x-8,y+34,25,1,'right',w-14);x-=w});y+=50;
+    doc.list.slice(p*per,p*per+per).forEach(r=>{
+      x=W-M;const v={date:show(r.date),customer:r.customer,route:[r.from,r.to].filter(Boolean).join(' ← '),vehicle:r.vehicle,qty:r.qty,priceD:(+r.price).toLocaleString('en-US'),total:tot(r).toLocaleString('en-US')};
+      cols.forEach(([k,w])=>{txt(g,v[k],x-8,y+34,24,0,'right',w-14);x-=w});y+=48;line(g,y,1,'#c9d0d9')});
+    if(p===n-1){y+=24;g.fillStyle='#fff3cf';g.fillRect(M,y,W-2*M,90);txt(g,D.sum+' ('+doc.list.length+' '+D.trips+')',W-M-24,y+58,36,1);txt(g,money(sumOf(doc.list)),M+24,y+58,38,1,'left')}
+    txt(g,D.page+' '+(p+1)+' / '+n,W/2,H-60,24,0,'center');out.push(c)}
+  return out;
+}
+function toPdf(imgs){
+  const parts=[],off=[];let len=0;const add=b=>{const u=typeof b==='string'?Uint8Array.from(b,c=>c.charCodeAt(0)):b;parts.push(u);len+=u.length},obj=(n,s)=>{off[n]=len;add(n+' 0 obj\n'+s)};
+  add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
+  obj(2,'<</Type/Pages/Count '+imgs.length+'/Kids['+imgs.map((_,i)=>3+i*3+' 0 R').join(' ')+']>>\nendobj\n');
+  imgs.forEach((s,i)=>{const a=3+i*3,b=atob(s.split(',')[1]),cs='q 595 0 0 842 0 0 cm /I Do Q';
+    obj(a,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I '+(a+1)+' 0 R>>>>/Contents '+(a+2)+' 0 R>>\nendobj\n');
+    obj(a+1,'<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+b.length+'>>\nstream\n');add(b);add('\nendstream\nendobj\n');
+    obj(a+2,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream\nendobj\n')});
+  const x=len,n=off.length;add('xref\n0 '+n+'\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+n+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');
+  return new Blob(parts);
+}
+
+/* ---------- الإعدادات ---------- */
+$('c-lang').onchange=()=>{S.cfg.lang=$('c-lang').value;persist();words();render()};
+$('c-save').onclick=async()=>{
+  const url=$('c-url').value.trim(),key=$('c-key').value.trim();
+  if(url&&!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)&&!/^http:\/\/localhost/.test(url))return toast(t('badUrl'),5000);
+  if(url!==S.cfg.url)live().forEach(x=>S.dirty[x.id]=S.dirty[x.id]||x.updated||'1');
+  Object.assign(S.cfg,{url,key,biz:$('c-biz').value.trim(),phone:$('c-phone').value.trim()});persist();render();
+  if(!url||!key)return toast(t('savedLocal'));
+  $('c-save').disabled=true;const ok=await sync();$('c-save').disabled=false;toast(ok?t('connected'):t(state[0]==='e'?state:'syncing'),5000);
+};
+
+words();monthRange();route();sync();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
