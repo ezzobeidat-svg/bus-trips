@@ -1,4 +1,4 @@
-const C='trips-v10',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','rubik-arabic.woff2','rubik-hebrew.woff2','rubik-latin.woff2'];
+const C='trips-v11',FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','rubik-arabic.woff2','rubik-hebrew.woff2','rubik-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('trips-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
