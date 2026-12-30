@@ -98,7 +98,7 @@ label,.lab{display:block;font-weight:500;font-size:16px;margin:12px 0 5px}
 .check input{order:2;width:58px;height:34px;min-height:0;padding:0;flex:none;border-radius:17px;border:0;background:var(--fb);position:relative;transition:background .15s}
 .check input:before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:4px;inset-inline-start:4px;transition:inset-inline-start .15s}
 .check input:checked{background:#16845a}.check input:checked:before{inset-inline-start:28px}
-.addf{margin-top:12px}.addf>.sec{border-style:dashed;border-color:var(--fb);background:none;width:100%}
+.addf{margin:12px 0 14px}.addf>.sec{border-style:dashed;border-color:var(--fb);background:none;width:100%}
 .addf .row{margin-top:4px}.addf .row button{flex:0 0 auto}
 .fl{display:flex;align-items:end;justify-content:space-between;gap:8px}.fl button{color:var(--mute);font-size:15px;min-height:40px;padding:0 8px}
 .btns{position:sticky;bottom:0;margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);z-index:2}
@@ -108,6 +108,19 @@ label,.lab{display:block;font-weight:500;font-size:16px;margin:12px 0 5px}
 .er button{width:44px;height:48px;display:grid;place-items:center;color:var(--mute)}.er svg{width:22px;height:22px}
 .er.off input,.er.off select{opacity:.45;text-decoration:line-through}
 #ed{margin-top:14px}#ed .sec{width:100%;margin-top:12px}#ed h2{margin-top:14px}#ed h2:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-items:start}.grid>*{grid-column:1/-1;min-width:0}.grid>.half:not(.solo){grid-column:auto}
+.pick{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;position:relative;cursor:pointer;font-size:16px}.pick svg{width:22px;height:22px;flex:none}.pick input{position:absolute;inset:0;opacity:0;min-height:0;height:100%;cursor:pointer;font-size:0}.pick:focus-within{outline:3px solid #4b8df8}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.shots button{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--field);border:1px solid var(--line);position:relative;padding:0}.shots img{width:100%;height:100%;object-fit:cover;display:block}.shots button.w:after{content:"";position:absolute;top:7px;inset-inline-end:7px;width:12px;height:12px;border-radius:50%;background:var(--bus);border:2px solid #fff}
+#viewer{position:fixed;inset:0;background:#0c1422f2;z-index:20;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));gap:14px}#viewer img{flex:1;min-height:0;object-fit:contain;width:100%}#viewer .row{max-width:560px;width:100%;margin:auto}
+.br{border-top:1px solid var(--line);padding:8px 0}.br:first-of-type{border-top:0}.br .in{display:flex;gap:2px;align-items:center}.br .in input{flex:1;min-width:0;font-weight:500;padding:8px 10px;min-height:46px;margin-inline-end:4px}
+.ib{width:40px;height:46px;flex:none;display:grid;place-items:center;color:var(--mute);border-radius:10px}.ib svg{width:21px;height:21px}.ib:disabled{opacity:.25}.ib[aria-expanded=true]{background:var(--soft);color:var(--ink)}.br.off .in input{opacity:.45;text-decoration:line-through}
+.bh{display:flex;gap:6px;align-items:center;margin-bottom:6px}.bh input{font-weight:700;font-size:18px;background:none;border-color:var(--line)}
+.bx{padding:2px 10px 10px;background:var(--field);border-radius:12px;margin-top:6px}.badd{display:flex;gap:8px;margin-top:10px}.badd input{flex:1;min-width:0}.badd select{width:118px;flex:none;padding-inline:10px 28px}.badd .sec{flex:none}
+#bd>.sec{width:100%;margin-bottom:12px}
+dialog{border:0;padding:20px 18px 18px;border-radius:24px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 24px));box-shadow:0 20px 60px #0b122055}dialog::backdrop{background:#0c1422a6}dialog h2{margin:0;font-size:21px}dialog .main{width:100%;margin:18px 0 10px}
+@media (max-width:999px){dialog{margin:auto auto calc(12px + env(safe-area-inset-bottom))}}
+.paidby{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;background:var(--okb);color:var(--ok);border-radius:14px;padding:10px 14px;font-weight:500;font-size:16px;min-height:48px}.paidby svg{width:20px;height:20px;flex:none}
+.trip .pay small{font-size:13px;font-weight:500}.pn{display:block;font-size:13.500px;color:var(--mute);margin-top:5px;overflow:hidden;text-overflow:ellipsis}
 #toast{position:fixed;inset:calc(74px + env(safe-area-inset-top)) 16px auto;margin:auto;max-width:460px;background:#2f4d78;color:#fff;border-radius:16px;padding:14px 18px;text-align:center;font-weight:500;z-index:9;box-shadow:0 10px 34px #0b122059}
 #printArea,.wide{display:none}
 .tw{overflow-x:auto;background:var(--card);border-radius:18px;box-shadow:var(--sh)}
@@ -120,7 +133,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--field)}tbody tr.on{backg
 td.b{font-weight:600}
 td .pay{font-weight:600;font-size:14px;min-height:34px;padding:0 12px;border-radius:17px;background:var(--badb);color:var(--bad)}td .pay.y{background:var(--okb);color:var(--ok)}
 @media (min-width:1000px){
-.wide{display:block}
+.wide{display:block}.phone{display:none!important}
 body{font-size:16px}
 header{padding:0 24px;height:68px}
 #sync{font-size:15px}
@@ -148,7 +161,7 @@ label,.lab{margin:10px 0 4px;font-size:15px}
 .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
 #new{position:static;box-shadow:none}
 .bar #q{flex:1 1 200px;width:auto;max-width:420px;margin-inline-end:auto}
-#g-who,#g-route,#g-car{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}
+.grid{column-gap:12px}.grid>.t,.grid>.half{grid-column:auto}#v-builder{max-width:680px}
 .chips button{min-height:36px;padding:3px 12px;font-size:15px}
 .card{padding:10px 16px 16px;border-radius:18px;margin-bottom:12px}
 .total{padding:11px 16px;font-size:19px}
@@ -181,15 +194,11 @@ main.split .hero{display:block}main.split .hist{display:none}
 </section>
 <section id="v-form" hidden>
   <form id="f" autocomplete="off" novalidate>
-    <div class="card"><div class="row"><div><label for="i-date" data-t="date"></label><input id="i-date" name="date" type="date"></div><div><label for="i-time" data-t="time"></label><input id="i-time" name="time" type="time"></div></div><div id="g-who"></div></div>
-    <div class="card"><h2><span data-t="route"></span><button type="button" id="swap"><svg viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span data-t="swap"></span></button></h2><div id="g-route"></div></div>
-    <div class="card"><h2 data-t="secPay"></h2><div class="row"><div><label for="i-qty" data-t="qty"></label><input id="i-qty" name="qty" type="number" inputmode="decimal" min="0" step="any"></div><div><label for="i-price" data-t="price"></label><input id="i-price" name="price" type="number" inputmode="decimal" min="0" step="any"></div></div>
-    <div class="total"><span data-t="total"></span><span id="ft"></span></div>
-    <label class="check"><input type="checkbox" id="i-paid" name="paid"><span data-t="paidQ"></span></label></div>
-    <div class="card"><h2 data-t="secCar"></h2><div id="g-car"></div></div>
-    <div class="card"><h2 data-t="secMore"></h2><div id="extras"></div>
-    <label for="i-notes" data-t="notes"></label><textarea id="i-notes" name="notes"></textarea>
-    <div class="addf"><button type="button" class="sec" id="fOpen" data-t="addField"></button><div id="fBox" hidden><label for="fName" data-t="fName"></label><div class="row"><input id="fName" maxlength="40"><button type="button" class="sec" id="fAdd" data-t="add"></button></div><div class="chips" id="fSug"></div><p class="hint" data-t="fHint"></p></div><p class="hint danger" id="fOld" data-t="fOld" hidden></p></div></div>
+    <div id="secs"></div><div id="hold" hidden></div>
+    <div class="card"><h2 data-t="photos"></h2><div class="shots" id="shots"></div>
+    <div class="row"><label class="sec pick phone"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span data-t="shoot"></span><input type="file" id="cam" accept="image/*" capture="environment"></label><label class="sec pick"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M4 17l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="9" r="1.500"/></svg><span data-t="album"></span><input type="file" id="alb" accept="image/*" multiple></label></div>
+    <p class="hint danger" id="phOld" data-t="phOld" hidden></p></div>
+    <div class="addf"><button type="button" class="sec" id="fOpen" data-t="addField"></button><div id="fBox" class="card" style="margin-top:10px" hidden><label for="fName" data-t="fName"></label><div class="row"><input id="fName" maxlength="40"><button type="button" class="sec" id="fAdd" data-t="add"></button></div><div class="chips" id="fSug"></div><p class="hint" data-t="fHint"></p></div><p class="hint danger" id="fOld" data-t="fOld" hidden></p></div>
     <div id="more" hidden><div class="row"><button type="button" class="sec" id="rep" data-t="repeat"></button><button type="button" class="sec" id="prt" data-t="print"></button></div>
     <button type="button" class="sec danger" id="del" style="width:100%;margin-top:10px" data-t="del"></button></div>
     <div class="btns"><button class="main" data-t="save"></button><button type="button" class="sec wide" id="saveNew" data-t="saveNew"></button></div>
@@ -210,7 +219,8 @@ main.split .hero{display:block}main.split .hist{display:none}
   <label for="dl" data-t="docLang"></label><select id="dl"><option value="he">עברית</option><option value="ar">العربية</option></select>
   <div class="pages" id="pages"></div></div>
 </section>
-<section id="v-settings" hidden><div class="card">
+<section id="v-builder" hidden><p class="hint" data-t="bHint"></p><div id="bd"></div></section>
+<section id="v-settings" hidden><div class="card"><button class="main" id="goBuild" data-t="builder"></button><p class="hint" data-t="bShort"></p></div><div class="card">
   <label for="c-lang" data-t="lang"></label><select id="c-lang"><option value="ar">العربية</option><option value="he">עברית</option></select>
   <label class="check"><input type="checkbox" id="c-dark"><span data-t="dark"></span></label>
   <label for="c-biz" data-t="biz"></label><input id="c-biz">
@@ -222,22 +232,28 @@ main.split .hero{display:block}main.split .hist{display:none}
 </div></section>
 </main>
 <nav><button data-go="list"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M3 11h18M12 4v7"/><circle cx="7.5" cy="18.5" r="1.8"/><circle cx="16.5" cy="18.5" r="1.8"/></svg><span data-t="navList"></span></button><button data-go="report"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9.500 11h6M9.500 15h6"/></svg><span data-t="navReport"></span></button><button data-go="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg><span data-t="navSet"></span></button><button id="install" data-t="install" hidden></button></nav>
+<div id="viewer" role="dialog" aria-modal="true" hidden><img alt=""><div class="row"><button class="sec" id="vClose" data-t="close"></button><button class="sec" id="vShare" data-t="sharePic"></button><button class="sec danger" id="vDel" data-t="delPic"></button></div></div>
+<dialog id="pay"><form id="payF" novalidate><h2 data-t="payT"></h2><p class="hint" id="payW"></p>
+<label for="pDate" data-t="payDate"></label><input id="pDate" type="date"><label for="pBy" data-t="payBy"></label><input id="pBy" autocomplete="off" maxlength="80"><div class="chips" id="pSug"></div>
+<button class="main" id="pOk" data-t="payOk"></button><div class="row"><button type="button" class="sec" id="pX" data-t="cancel"></button><button type="button" class="sec danger" id="pNo" data-t="payNo"></button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="printArea"></div>
 <script>
 'use strict';
 const T={
-ar:{editPaper:'تعديل الورقة',eTitle:'عنوان الورقة',eRows:'البنود',eRowsH:'غيّر اسم البند أو المكتوب فيه. تعديل المكتوب يُحفظ في الرحلة نفسها.',eLines:'أسطر إضافية لهذه الورقة',eLine:'+ إضافة سطر',eName:'اسم البند',eText:'المكتوب',eFoot:'نص ثابت أسفل الورقة',eFootP:'مثلًا: شكرًا لتعاملكم معنا',eReset:'إرجاع العناوين الأصلية',eResetQ:'إرجاع العنوان وأسماء البنود والنص الثابت إلى الأصل؟',eHide:'إظهار أو إخفاء',eDel:'حذف السطر',dark:'الوضع الليلي (للقيادة ليلًا)',paidSum:'تم تحصيله',secPay:'السعر والدفع',secCar:'السائق والمركبة',secMore:'تفاصيل أخرى',swap:'عكس الاتجاه',today:'اليوم',yest:'أمس',addField:'+ إضافة تفصيل آخر',fName:'اسم التفصيل',add:'إضافة',fHint:'سيظهر الحقل في كل الرحلات، وكعمود جديد في الجدول.',fOld:'التفاصيل الإضافية محفوظة على هذا الجهاز فقط حتى يُحدَّث سكربت الجدول.',fDup:'هذا الحقل موجود',hide:'إخفاء',hideQ:'إخفاء هذا الحقل من كل الرحلات؟ ما كُتب فيه يبقى في الجدول.',xlsx:'تنزيل Excel',pdfList:'كشف PDF',pdfDown:'تنزيل PDF',saveNew:'حفظ وإضافة أخرى',install:'تثبيت على الحاسوب',discard:'لم تُحفظ التعديلات. هل تريد تركها؟',sug:['عدد الركاب','ساعة العودة','هاتف الزبون','كيلومترات','اسم المرافق','محطات في الطريق'],app:'رحلاتي',newTrip:'+ رحلة جديدة',edit:'تفاصيل الرحلة',trips:'رحلات',total:'المجموع',unpaid:'غير مدفوع',search:'بحث: زبون، مكان، مركبة…',date:'التاريخ',time:'الساعة',customer:'الزبون',item:'البند',from:'من مكان',to:'إلى مكان',driver:'السائق',vehicle:'المركبة',ref:'رقم المرجع',ref2:'رقم مرجع 2',qty:'الكمية',price:'السعر (₪)',paidQ:'تم الدفع',paid:'مدفوع',notes:'ملاحظات',save:'حفظ الرحلة',repeat:'تكرار الرحلة',print:'طباعة',del:'حذف الرحلة',delQ:'حذف هذه الرحلة نهائيًا؟',fromDate:'من تاريخ',toDate:'إلى تاريخ',onlyUnpaid:'غير المدفوعة فقط',showReport:'عرض الكشف',csv:'تنزيل ملف لـ Excel',share:'إرسال PDF',docLang:'لغة الورقة',lang:'لغة التطبيق',biz:'الاسم الذي يظهر على الورقة',phone:'هاتف',key:'رمز الدخول',setHint:'يُطلب مرة واحدة فقط على هذا الهاتف، ثم يختفي.',saveTest:'حفظ',linked:'✓ التطبيق مربوط بالجدول',rekey:'تغيير رمز الدخول',navList:'الرحلات',navReport:'كشف وطباعة',navSet:'الإعدادات',all:'كل الزبائن',none:'لا توجد رحلات في هذا الشهر',noFind:'لا توجد نتائج',saved:'تم حفظ الرحلة',deleted:'تم حذف الرحلة',needDate:'اختر التاريخ',needCust:'اكتب اسم الزبون',badNum:'أدخل رقمًا صحيحًا في الكمية والسعر',local:'على الهاتف فقط',ok:'محفوظ بالجدول',wait:'بانتظار الإرسال',syncing:'جارٍ الإرسال…',eKey:'رمز الدخول غير صحيح',eNet:'لا يوجد اتصال بالجدول. الرحلات محفوظة على الهاتف وستُرسل لاحقًا.',connected:'الاتصال يعمل، والجدول جاهز',savedLocal:'تم الحفظ. الرحلات على هذا الهاتف فقط.',full:'تعذّر الحفظ على هذا الهاتف. لا تغلق التطبيق قبل إرسال الرحلات.',preparing:'جارٍ التحضير…',repeated:'نسخة جديدة بتاريخ اليوم. راجعها ثم احفظ.',dTrip:'تفاصيل رحلة',dReport:'كشف رحلات',period:'الفترة',page:'صفحة',sum:'المجموع الكلي',yes:'نعم',no:'لا',route:'المسار',sign:'التوقيع',nothing:'لا توجد رحلات لعرضها',back:'رجوع',prev:'الشهر السابق',next:'الشهر التالي',priceD:'السعر'},
-he:{editPaper:'עריכת המסמך',eTitle:'כותרת המסמך',eRows:'שדות',eRowsH:'אפשר לשנות את שם השדה או את הכתוב בו. שינוי הכתוב נשמר בנסיעה עצמה.',eLines:'שורות נוספות למסמך הזה',eLine:'+ הוספת שורה',eName:'שם השדה',eText:'הכתוב',eFoot:'טקסט קבוע בתחתית',eFootP:'למשל: תודה שבחרתם בנו',eReset:'החזרת הכותרות המקוריות',eResetQ:'להחזיר את הכותרת, שמות השדות והטקסט הקבוע למקור?',eHide:'הצגה או הסתרה',eDel:'מחיקת השורה',dark:'מצב לילה (לנהיגה בלילה)',paidSum:'נגבה',secPay:'מחיר ותשלום',secCar:'נהג ורכב',secMore:'פרטים נוספים',swap:'היפוך כיוון',today:'היום',yest:'אתמול',addField:'+ הוספת פרט נוסף',fName:'שם הפרט',add:'הוספה',fHint:'השדה יופיע בכל הנסיעות וכעמודה חדשה בגיליון.',fOld:'הפרטים הנוספים שמורים במכשיר הזה בלבד עד לעדכון הסקריפט של הגיליון.',fDup:'השדה כבר קיים',hide:'הסתרה',hideQ:'להסתיר את השדה מכל הנסיעות? מה שנכתב בו יישאר בגיליון.',xlsx:'הורדת Excel',pdfList:'דוח PDF',pdfDown:'הורדת PDF',saveNew:'שמירה והוספת עוד',install:'התקנה במחשב',discard:'השינויים לא נשמרו. לצאת בכל זאת?',sug:['מספר נוסעים','שעת חזרה','טלפון לקוח','קילומטרים','שם המלווה','תחנות בדרך'],app:'הנסיעות שלי',newTrip:'+ נסיעה חדשה',edit:'פרטי נסיעה',trips:'נסיעות',total:'סה"כ',unpaid:'לא שולם',search:'חיפוש: לקוח, מקום, רכב…',date:'תאריך',time:'שעה',customer:'לקוח',item:'פריט',from:'ממקום',to:'למקום',driver:'נהג',vehicle:'רכב',ref:'אסמכתא',ref2:'אסמכתא 2',qty:'כמות',price:'מחיר (₪)',paidQ:'שולם',paid:'שולם',notes:'הערות',save:'שמירת נסיעה',repeat:'שכפול נסיעה',print:'הדפסה',del:'מחיקת נסיעה',delQ:'למחוק את הנסיעה לצמיתות?',fromDate:'מתאריך',toDate:'עד תאריך',onlyUnpaid:'רק נסיעות שלא שולמו',showReport:'הצגת דוח',csv:'הורדת קובץ ל-Excel',share:'שליחת PDF',docLang:'שפת המסמך',lang:'שפת האפליקציה',biz:'השם שיופיע על המסמך',phone:'טלפון',key:'קוד כניסה',setHint:'נדרש פעם אחת בלבד בטלפון הזה, ואז נעלם.',saveTest:'שמירה',linked:'✓ האפליקציה מחוברת לגיליון',rekey:'החלפת קוד כניסה',navList:'נסיעות',navReport:'דוח והדפסה',navSet:'הגדרות',all:'כל הלקוחות',none:'אין נסיעות בחודש זה',noFind:'אין תוצאות',saved:'הנסיעה נשמרה',deleted:'הנסיעה נמחקה',needDate:'יש לבחור תאריך',needCust:'יש למלא שם לקוח',badNum:'יש להזין מספר תקין בכמות ובמחיר',local:'בטלפון בלבד',ok:'נשמר בגיליון',wait:'ממתין לשליחה',syncing:'שולח…',eKey:'קוד הכניסה שגוי',eNet:'אין חיבור לגיליון. הנסיעות שמורות בטלפון ויישלחו בהמשך.',connected:'החיבור תקין והגיליון מוכן',savedLocal:'נשמר. הנסיעות בטלפון הזה בלבד.',full:'השמירה בטלפון נכשלה. אין לסגור את האפליקציה לפני שליחת הנסיעות.',preparing:'בהכנה…',repeated:'עותק חדש בתאריך היום. יש לבדוק ולשמור.',dTrip:'פרטי נסיעה',dReport:'פירוט נסיעות',period:'תקופה',page:'עמוד',sum:'סה"כ כללי',yes:'כן',no:'לא',route:'מסלול',sign:'חתימה',nothing:'אין נסיעות להצגה',back:'חזרה',prev:'החודש הקודם',next:'החודש הבא',priceD:'מחיר'}};
+ar:{capR:'كشف حركة وحساب',capT:'مستند رحلة',issued:'تاريخ الإصدار',repNo:'رقم الكشف',notesT:'ملاحظات وتفاصيل الدفع:',signR:'توقيع وختم الناقل',left:'المتبقي للدفع',telL:'هاتف',eCap:'سطر صغير فوق العنوان',eSug:'إدراج نص مقترح',sugT:'الأسعار لا تشمل ضريبة القيمة المضافة إلا إذا ذُكر غير ذلك. شروط الدفع: خلال 30 يومًا من نهاية الشهر.',payT:'تسجيل الدفع',payDate:'تاريخ الدفع',payBy:'من الذي دفع؟',payByS:'دفعها',payOk:'تأكيد الدفع',payNo:'إلغاء الدفع',cancel:'رجوع',needBy:'اكتب اسم من دفع',paidAt:'دُفعت في',payAsk:'أضف تاريخ الدفع ومن دفع',paySaved:'تم تسجيل الدفع',payOff:'أُلغي تسجيل الدفع',builder:'بناء نموذج الرحلة',bShort:'اختر البنود وترتيبها مرة واحدة، فتظهر جاهزة في كل رحلة جديدة.',bHint:'ما تبنيه هنا يظهر في كل رحلة جديدة. الأسهم للترتيب، والعين للإخفاء، والترس لقيمة تُكتب تلقائيًا.',secT:'عنوان القسم',up:'تحريك لأعلى',down:'تحريك لأسفل',more:'خيارات',defV:'قيمة تلقائية لكل رحلة جديدة',type:'نوع البند',txt:'نص',num:'رقم',list:'اختيار من قائمة',opts:'الخيارات، بينها فاصلة',newF:'بند جديد',addSec:'+ إضافة قسم جديد',delSec:'حذف القسم',remF:'إزالة البند',bReset:'إرجاع النموذج الأصلي',bResetQ:'إرجاع ترتيب النموذج وأسمائه إلى الأصل؟ لن تُحذف أي رحلة.',tryF:'تجربة النموذج',photos:'صور ومستندات',shoot:'تصوير',album:'إضافة صورة',close:'إغلاق',sharePic:'مشاركة',delPic:'حذف',delPicQ:'حذف هذه الصورة من الرحلة؟',phSaved:'أُضيفت الصورة. اضغط «حفظ الرحلة».',phBad:'تعذّر فتح هذه الصورة',phNo:'الصورة غير متاحة الآن. تحقق من الاتصال.',phOld:'الصور محفوظة على هذا الجهاز فقط حتى يُحدَّث سكربت الجدول.',eDrive:'لم يُسمح للسكربت بحفظ الصور. شغّل setup في Apps Script ووافق على الإذن.',pics:'صور',editPaper:'تعديل الورقة',eTitle:'عنوان الورقة',eRows:'البنود',eRowsH:'غيّر اسم البند أو المكتوب فيه. تعديل المكتوب يُحفظ في الرحلة نفسها.',eLines:'أسطر إضافية لهذه الورقة',eLine:'+ إضافة سطر',eName:'اسم البند',eText:'المكتوب',eFoot:'نص ثابت أسفل الورقة',eFootP:'مثلًا: شكرًا لتعاملكم معنا',eReset:'إرجاع العناوين الأصلية',eResetQ:'إرجاع العنوان وأسماء البنود والنص الثابت إلى الأصل؟',eHide:'إظهار أو إخفاء',eDel:'حذف السطر',dark:'الوضع الليلي (للقيادة ليلًا)',paidSum:'تم تحصيله',secPay:'السعر والدفع',secCar:'السائق والمركبة',secMore:'تفاصيل أخرى',swap:'عكس الاتجاه',today:'اليوم',yest:'أمس',addField:'+ إضافة تفصيل آخر',fName:'اسم التفصيل',add:'إضافة',fHint:'سيظهر الحقل في كل الرحلات، وكعمود جديد في الجدول.',fOld:'التفاصيل الإضافية محفوظة على هذا الجهاز فقط حتى يُحدَّث سكربت الجدول.',fDup:'هذا الحقل موجود',hide:'إخفاء',hideQ:'إخفاء هذا الحقل من كل الرحلات؟ ما كُتب فيه يبقى في الجدول.',xlsx:'تنزيل Excel',pdfList:'كشف PDF',pdfDown:'تنزيل PDF',saveNew:'حفظ وإضافة أخرى',install:'تثبيت على الحاسوب',discard:'لم تُحفظ التعديلات. هل تريد تركها؟',sug:['عدد الركاب','ساعة العودة','هاتف الزبون','كيلومترات','اسم المرافق','محطات في الطريق'],app:'رحلاتي',newTrip:'+ رحلة جديدة',edit:'تفاصيل الرحلة',trips:'رحلات',total:'المجموع',unpaid:'غير مدفوع',search:'بحث: زبون، مكان، مركبة…',date:'التاريخ',time:'الساعة',customer:'الزبون',item:'البند',from:'من مكان',to:'إلى مكان',driver:'السائق',vehicle:'المركبة',ref:'رقم المرجع',ref2:'رقم مرجع 2',qty:'الكمية',price:'السعر (₪)',paidQ:'تم الدفع',paid:'مدفوع',notes:'ملاحظات',save:'حفظ الرحلة',repeat:'تكرار الرحلة',print:'طباعة',del:'حذف الرحلة',delQ:'حذف هذه الرحلة نهائيًا؟',fromDate:'من تاريخ',toDate:'إلى تاريخ',onlyUnpaid:'غير المدفوعة فقط',showReport:'عرض الكشف',csv:'تنزيل ملف لـ Excel',share:'إرسال PDF',docLang:'لغة الورقة',lang:'لغة التطبيق',biz:'الاسم الذي يظهر على الورقة',phone:'هاتف',key:'رمز الدخول',setHint:'يُطلب مرة واحدة فقط على هذا الهاتف، ثم يختفي.',saveTest:'حفظ',linked:'✓ التطبيق مربوط بالجدول',rekey:'تغيير رمز الدخول',navList:'الرحلات',navReport:'كشف وطباعة',navSet:'الإعدادات',all:'كل الزبائن',none:'لا توجد رحلات في هذا الشهر',noFind:'لا توجد نتائج',saved:'تم حفظ الرحلة',deleted:'تم حذف الرحلة',needDate:'اختر التاريخ',needCust:'اكتب اسم الزبون',badNum:'أدخل رقمًا صحيحًا في الكمية والسعر',local:'على الهاتف فقط',ok:'محفوظ بالجدول',wait:'بانتظار الإرسال',syncing:'جارٍ الإرسال…',eKey:'رمز الدخول غير صحيح',eNet:'لا يوجد اتصال بالجدول. الرحلات محفوظة على الهاتف وستُرسل لاحقًا.',connected:'الاتصال يعمل، والجدول جاهز',savedLocal:'تم الحفظ. الرحلات على هذا الهاتف فقط.',full:'تعذّر الحفظ على هذا الهاتف. لا تغلق التطبيق قبل إرسال الرحلات.',preparing:'جارٍ التحضير…',repeated:'نسخة جديدة بتاريخ اليوم. راجعها ثم احفظ.',dTrip:'تفاصيل رحلة',dReport:'كشف رحلات',period:'الفترة',page:'صفحة',sum:'المجموع الكلي',yes:'نعم',no:'لا',route:'المسار',sign:'التوقيع',nothing:'لا توجد رحلات لعرضها',back:'رجوع',prev:'الشهر السابق',next:'الشهر التالي',priceD:'السعر'},
+he:{capR:'דוח תנועה וחיוב',capT:'מסמך הסעה',issued:'תאריך הפקה',repNo:'מספר דוח',notesT:'הערות ופרטי תשלום:',signR:'חתימה וחותמת המוביל',left:'יתרה לתשלום',telL:'טלפון',eCap:'שורה קטנה מעל הכותרת',eSug:'הוספת נוסח מוצע',sugT:'המחירים אינם כוללים מע"מ אלא אם צוין אחרת. תנאי תשלום: שוטף + 30 מיום הפקת הדוח.',payT:'רישום תשלום',payDate:'תאריך תשלום',payBy:'מי שילם?',payByS:'שולם על ידי',payOk:'אישור תשלום',payNo:'ביטול התשלום',cancel:'חזרה',needBy:'יש למלא מי שילם',paidAt:'שולם בתאריך',payAsk:'הוספת תאריך תשלום ומי שילם',paySaved:'התשלום נרשם',payOff:'רישום התשלום בוטל',builder:'בניית טופס נסיעה',bShort:'בוחרים שדות וסדר פעם אחת, והם מופיעים מוכנים בכל נסיעה חדשה.',bHint:'מה שבונים כאן מופיע בכל נסיעה חדשה. החצים לסידור, העין להסתרה, וגלגל השיניים לערך שנכתב אוטומטית.',secT:'כותרת הקבוצה',up:'הזזה למעלה',down:'הזזה למטה',more:'אפשרויות',defV:'ערך אוטומטי לכל נסיעה חדשה',type:'סוג השדה',txt:'טקסט',num:'מספר',list:'בחירה מרשימה',opts:'האפשרויות, מופרדות בפסיק',newF:'שדה חדש',addSec:'+ הוספת קבוצה',delSec:'מחיקת הקבוצה',remF:'הסרת השדה',bReset:'החזרת הטופס המקורי',bResetQ:'להחזיר את סדר הטופס והשמות למקור? שום נסיעה לא תימחק.',tryF:'ניסיון הטופס',photos:'תמונות ומסמכים',shoot:'צילום',album:'הוספת תמונה',close:'סגירה',sharePic:'שיתוף',delPic:'מחיקה',delPicQ:'למחוק את התמונה מהנסיעה?',phSaved:'התמונה נוספה. יש ללחוץ על שמירת נסיעה.',phBad:'לא ניתן לפתוח את התמונה',phNo:'התמונה לא זמינה כרגע. יש לבדוק את החיבור.',phOld:'התמונות שמורות במכשיר הזה בלבד עד לעדכון הסקריפט של הגיליון.',eDrive:'אין לסקריפט הרשאה לשמור תמונות. יש להפעיל setup ב-Apps Script ולאשר.',pics:'תמונות',editPaper:'עריכת המסמך',eTitle:'כותרת המסמך',eRows:'שדות',eRowsH:'אפשר לשנות את שם השדה או את הכתוב בו. שינוי הכתוב נשמר בנסיעה עצמה.',eLines:'שורות נוספות למסמך הזה',eLine:'+ הוספת שורה',eName:'שם השדה',eText:'הכתוב',eFoot:'טקסט קבוע בתחתית',eFootP:'למשל: תודה שבחרתם בנו',eReset:'החזרת הכותרות המקוריות',eResetQ:'להחזיר את הכותרת, שמות השדות והטקסט הקבוע למקור?',eHide:'הצגה או הסתרה',eDel:'מחיקת השורה',dark:'מצב לילה (לנהיגה בלילה)',paidSum:'נגבה',secPay:'מחיר ותשלום',secCar:'נהג ורכב',secMore:'פרטים נוספים',swap:'היפוך כיוון',today:'היום',yest:'אתמול',addField:'+ הוספת פרט נוסף',fName:'שם הפרט',add:'הוספה',fHint:'השדה יופיע בכל הנסיעות וכעמודה חדשה בגיליון.',fOld:'הפרטים הנוספים שמורים במכשיר הזה בלבד עד לעדכון הסקריפט של הגיליון.',fDup:'השדה כבר קיים',hide:'הסתרה',hideQ:'להסתיר את השדה מכל הנסיעות? מה שנכתב בו יישאר בגיליון.',xlsx:'הורדת Excel',pdfList:'דוח PDF',pdfDown:'הורדת PDF',saveNew:'שמירה והוספת עוד',install:'התקנה במחשב',discard:'השינויים לא נשמרו. לצאת בכל זאת?',sug:['מספר נוסעים','שעת חזרה','טלפון לקוח','קילומטרים','שם המלווה','תחנות בדרך'],app:'הנסיעות שלי',newTrip:'+ נסיעה חדשה',edit:'פרטי נסיעה',trips:'נסיעות',total:'סה"כ',unpaid:'לא שולם',search:'חיפוש: לקוח, מקום, רכב…',date:'תאריך',time:'שעה',customer:'לקוח',item:'פריט',from:'ממקום',to:'למקום',driver:'נהג',vehicle:'רכב',ref:'אסמכתא',ref2:'אסמכתא 2',qty:'כמות',price:'מחיר (₪)',paidQ:'שולם',paid:'שולם',notes:'הערות',save:'שמירת נסיעה',repeat:'שכפול נסיעה',print:'הדפסה',del:'מחיקת נסיעה',delQ:'למחוק את הנסיעה לצמיתות?',fromDate:'מתאריך',toDate:'עד תאריך',onlyUnpaid:'רק נסיעות שלא שולמו',showReport:'הצגת דוח',csv:'הורדת קובץ ל-Excel',share:'שליחת PDF',docLang:'שפת המסמך',lang:'שפת האפליקציה',biz:'השם שיופיע על המסמך',phone:'טלפון',key:'קוד כניסה',setHint:'נדרש פעם אחת בלבד בטלפון הזה, ואז נעלם.',saveTest:'שמירה',linked:'✓ האפליקציה מחוברת לגיליון',rekey:'החלפת קוד כניסה',navList:'נסיעות',navReport:'דוח והדפסה',navSet:'הגדרות',all:'כל הלקוחות',none:'אין נסיעות בחודש זה',noFind:'אין תוצאות',saved:'הנסיעה נשמרה',deleted:'הנסיעה נמחקה',needDate:'יש לבחור תאריך',needCust:'יש למלא שם לקוח',badNum:'יש להזין מספר תקין בכמות ובמחיר',local:'בטלפון בלבד',ok:'נשמר בגיליון',wait:'ממתין לשליחה',syncing:'שולח…',eKey:'קוד הכניסה שגוי',eNet:'אין חיבור לגיליון. הנסיעות שמורות בטלפון ויישלחו בהמשך.',connected:'החיבור תקין והגיליון מוכן',savedLocal:'נשמר. הנסיעות בטלפון הזה בלבד.',full:'השמירה בטלפון נכשלה. אין לסגור את האפליקציה לפני שליחת הנסיעות.',preparing:'בהכנה…',repeated:'עותק חדש בתאריך היום. יש לבדוק ולשמור.',dTrip:'פרטי נסיעה',dReport:'פירוט נסיעות',period:'תקופה',page:'עמוד',sum:'סה"כ כללי',yes:'כן',no:'לא',route:'מסלול',sign:'חתימה',nothing:'אין נסיעות להצגה',back:'חזרה',prev:'החודש הקודם',next:'החודש הבא',priceD:'מחיר'}};
 const TEXT=['customer','item','from','to','driver','vehicle','ref','ref2'],SUGGEST=TEXT.slice(0,6);
 const SHEET_URL='https://script.google.com/macros/s/AKfycbwIo2r0nsU5jcl9NEz7MmJIV_RcRSBU737soOAHuU3ajYZwIjcDrX8lDIqSn6H5p4ANBA/exec';
 const $=id=>document.getElementById(id),KEY='bus-trips-v1';
-let S={trips:{},dirty:{},fields:[],addF:[],dropF:[],lines:{},tpl:{},cfg:{lang:/^(he|iw)/.test(navigator.language)?'he':'ar',url:'',key:'',biz:'',phone:''}};
+let S={trips:{},dirty:{},fields:[],addF:[],dropF:[],lines:{},conf:{at:0},confD:false,trash:[],up:{},cfg:{lang:/^(he|iw)/.test(navigator.language)?'he':'ar',url:'',key:'',biz:'',phone:''}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.trips)S={...S,...o,cfg:{...S.cfg,...o.cfg}}}catch(e){}
+if(!S.conf.tpl){S.conf.tpl=S.tpl||{};delete S.tpl;if(S.cfg.biz||S.cfg.phone||Object.keys(S.conf.tpl).length){Object.assign(S.conf,{at:1,biz:S.cfg.biz,phone:S.cfg.phone});S.confD=true}}
 if(S.cfg.url!==SHEET_URL){for(const i in S.trips)S.dirty[i]=S.dirty[i]||S.trips[i].updated||'1';S.cfg.url=SHEET_URL}
 const t=k=>T[S.cfg.lang][k];
 let toastT;function toast(m,ms=3200){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,ms)}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast(t('full'),7000);return false}}
+let tt=0;function touch(){S.conf.at=Date.now();S.confD=true;persist();clearTimeout(tt);tt=setTimeout(sync,900)}
 const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const show=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split('-').reverse().join('/'):d;
 const money=n=>(+n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})+' ₪';
@@ -254,13 +270,19 @@ async function sync(){
   const{url,key}=S.cfg;if(!url||!key){state='local';badge();return false}
   if(busy){again=true;return false}
   busy=true;state='syncing';badge();
-  const sent={...S.dirty},sa=[...S.addF],sd=[...S.dropF],ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),40000);let ok=false;
+  const cAt=S.confD?S.conf.at:0,tr=[...S.trash],sent={...S.dirty},sa=[...S.addF],sd=[...S.dropF],ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),40000);let ok=false;
   try{
-    const r=await fetch(url,{method:'POST',body:JSON.stringify({key,addFields:sa,dropFields:sd,trips:Object.keys(sent).map(i=>S.trips[i])}),signal:ctl.signal});
+    const r=await fetch(url,{method:'POST',body:JSON.stringify({key,conf:cAt?S.conf:undefined,trash:tr,addFields:sa,dropFields:sd,trips:Object.keys(sent).map(i=>S.trips[i])}),signal:ctl.signal});
     const j=await r.json();
     if(!j.ok){state=j.error==='key'?'eKey':'eNet';if(state==='eKey'){S.cfg.linked=false;persist()}}
     else if(S.cfg.url!==url){again=true}
     else{
+      const v3=j.v>=3;S.cfg.srv3=v3;
+      if(v3){
+        S.trash=S.trash.filter(f=>!tr.includes(f));if(S.conf.at===cAt)S.confD=false;
+        if(j.conf&&j.conf.at>S.conf.at){S.conf={tpl:{},...j.conf};S.confD=false;S.cfg.biz=S.conf.biz||'';S.cfg.phone=S.conf.phone||'';if(view==='builder')builder();if(view==='settings')route()}
+      }
+      j.trips.forEach(x=>{const o=(S.trips[x.id]||{}).photos||[];x.photos=v3?[...x.photos,...o.filter(isL)]:o});
       const was=S.fields;
       if(j.fields){
         S.addF=S.addF.filter(f=>!sa.includes(f));S.dropF=S.dropF.filter(f=>!sd.includes(f));
@@ -274,7 +296,7 @@ async function sync(){
         for(const i in S.dirty){if(S.dirty[i]===sent[i])delete S.dirty[i];else n[i]=S.trips[i]}
         S.trips=n;
       }
-      S.cfg.linked=true;persist();state='ok';ok=true;
+      S.cfg.linked=true;persist();state='ok';ok=true;setTimeout(upload);
     }
   }catch(e){state='eNet'}
   clearTimeout(tm);busy=false;render();
@@ -282,13 +304,53 @@ async function sync(){
   return ok;
 }
 function badge(){
-  const n=Object.keys(S.dirty).length,b=$('sync'),off=!S.cfg.url||!S.cfg.key;
+  const n=Object.keys(S.dirty).length+pend().length,b=$('sync'),off=!S.cfg.url||!S.cfg.key;
   b.className=off?'':state==='ok'&&!n?'ok':state[0]==='e'?'err':'';
   b.lastChild.textContent=off?t('local'):state==='syncing'?t('syncing'):state==='eKey'?t('eKey'):n?t('wait')+' '+n:state==='eNet'?t('wait'):t('ok');
 }
 $('sync').onclick=async()=>{if(!S.cfg.url||!S.cfg.key)return go('settings');if(!await sync()&&state[0]==='e')toast(t(state),5000)};
 addEventListener('online',()=>sync());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+
+/* ---------- الصور: على الجهاز أولًا ثم إلى Google Drive ---------- */
+const isL=p=>p[0]==='L'&&p.length<25,pend=()=>Object.values(S.trips).filter(x=>!x.deleted).flatMap(x=>(x.photos||[]).filter(isL).map(p=>[x.id,p]));
+const mem=new Map(),dbP=new Promise(ok=>{try{const q=indexedDB.open('bus-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)}catch(e){ok(null)}});
+async function idb(mode,f){const d=await dbP;if(!d)return;return new Promise(ok=>{try{const x=d.transaction('p',mode),q=f(x.objectStore('p'));x.oncomplete=()=>ok(q&&q.result);x.onerror=x.onabort=()=>ok()}catch(e){ok()}})}
+const pSet=(k,v)=>{mem.set(k,v);return idb('readwrite',o=>o.put(v,k))},pDel=k=>{mem.delete(k);return idb('readwrite',o=>o.delete(k))},pGet=async k=>mem.get(k)||await idb('readonly',o=>o.get(k));
+const post=async b=>(await fetch(S.cfg.url,{method:'POST',body:JSON.stringify({key:S.cfg.key,...b})})).json();
+async function photo(k){ // تُقرأ من الجهاز، وإلا من Drive
+  let v=await pGet(k);if(v)return v.data;
+  if(isL(k)||!S.cfg.key)return null;
+  try{const j=await post({action:'getPhoto',file:k});if(j.ok&&j.data){await pSet(k,{data:j.data});return j.data}}catch(e){}return null}
+let upB=false;
+async function upload(){
+  if(upB||!S.cfg.srv3)return;upB=true;
+  try{for(const[id,k]of pend()){
+    const v=await pGet(k);let fid=S.up[k];
+    if(!fid){if(!v){const x=S.trips[id];if(x)put({...x,photos:x.photos.filter(q=>q!==k)});continue}
+      const j=await post({action:'photo',name:v.name,data:v.data});if(!j.ok){if(j.error==='drive')toast(t('eDrive'),7000);break}fid=j.file;S.up[k]=fid;await pSet(fid,{data:v.data})}
+    const x=S.trips[id];if(x&&!x.deleted)put({...x,photos:x.photos.map(q=>q===k?fid:q)});
+  }}catch(e){}
+  upB=false;render();
+}
+function shrink(file){return new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=el('canvas');c.width=Math.max(1,Math.round(i.width*k));c.height=Math.max(1,Math.round(i.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
+async function addPics(e){
+  const fs=[...e.target.files],mine=cur;e.target.value='';let n=0;
+  for(const f of fs){try{const data=await shrink(f),k='L'+uid(),who=(F.customer.value.trim()||'').replace(/[\\/:*?"<>|]/g,' ').slice(0,40);
+    await pSet(k,{data,name:[F.date.value,who,k].filter(Boolean).join(' ')+'.jpg'});if(cur!==mine)return;cur.photos=[...(cur.photos||[]),k];changed=true;n++}catch(x){toast(t('phBad'))}}
+  if(n){shots();toast(t('phSaved'))}
+}
+$('cam').onchange=$('alb').onchange=addPics;
+function shots(){
+  $('shots').replaceChildren(...(cur.photos||[]).map((k,i)=>{const b=el('button',isL(k)&&!S.up[k]?'w':''),m=el('img');b.type='button';m.alt=t('photos')+' '+(i+1);b.append(m);photo(k).then(d=>{if(d)m.src=d});b.onclick=()=>look(k);return b}));
+  $('phOld').hidden=!(S.cfg.key&&S.cfg.srv3===false&&(cur.photos||[]).length);
+}
+let seen=null;
+async function look(k){const d=await photo(k);if(!d)return toast(t('phNo'));seen=k;$('viewer').firstChild.src=d;$('viewer').hidden=false;$('vClose').focus()}
+const shut=()=>{$('viewer').hidden=true;seen=null};
+$('vClose').onclick=shut;
+$('vShare').onclick=()=>{const b=atob($('viewer').firstChild.src.split(',')[1]);give(new File([Uint8Array.from(b,c=>c.charCodeAt(0))],'photo_'+(F.date.value||'')+'.jpg',{type:'image/jpeg'}))};
+$('vDel').onclick=()=>{if(!confirm(t('delPicQ')))return;cur.photos=cur.photos.filter(q=>q!==seen);changed=true;shut();shots()};
 
 /* ---------- التنقل ---------- */
 let view='list',cur=null,month=new Date();month.setDate(1);
@@ -301,8 +363,8 @@ function route(){
   if(v==='form'&&edited){edited=false;if(S.trips[cur.id])return openForm(S.trips[cur.id])}
   view=v;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
   const split=wide()&&v==='form';if(split)$('v-list').hidden=false;document.querySelector('main').classList.toggle('split',split);if(v!=='form')changed=false;
-  const sub=v==='form'||v==='preview';$('back').hidden=!sub;$('logo').hidden=sub;$('lang').hidden=sub&&!wide();document.querySelector('nav').hidden=sub&&!wide();
-  document.querySelectorAll('nav button').forEach(b=>b.dataset.go===(split?'list':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(v!=='form')shut();const sub=v==='form'||v==='preview'||v==='builder';if(v==='builder')builder();$('back').hidden=!sub;$('logo').hidden=sub;$('lang').hidden=sub&&!wide();document.querySelector('nav').hidden=sub&&!wide();
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.go===(split?'list':v==='builder'?'settings':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(v==='settings'){['lang','biz','phone'].forEach(k=>$('c-'+k).value=S.cfg[k]);$('c-key').value='';keyBox(!S.cfg.linked)}
   if(!split)scrollTo(0,0);render();
 }
@@ -311,17 +373,39 @@ $('back').onclick=()=>{if(okLeave())history.back()};
 document.querySelectorAll('nav [data-go]').forEach(b=>b.onclick=()=>{if(okLeave())go(b.dataset.go)});
 let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('install').hidden=!wide()});
 $('install').onclick=()=>{inst.prompt();inst=null;$('install').hidden=true};
-addEventListener('keydown',e=>{if(view!=='form')return;if(e.key==='Escape'&&wide()&&okLeave())leave();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('f').requestSubmit()}});
+addEventListener('keydown',e=>{if(!$('viewer').hidden){if(e.key==='Escape')shut();return}if(view!=='form')return;if(e.key==='Escape'&&wide()&&okLeave())leave();if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('f').requestSubmit()}});
 addEventListener('beforeunload',e=>{if(changed)e.preventDefault()});
-function words(){
+function words(){if(cur&&view==='form')setTimeout(layout);if(view==='builder')setTimeout(builder);
   document.documentElement.lang=S.cfg.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   const he=S.cfg.lang==='he';$('lang').textContent=he?'العربية':'עברית';$('lang').lang=he?'ar':'he';$('q').placeholder=t('search');$('q').setAttribute('aria-label',t('search'));$('back').setAttribute('aria-label',t('back'));
   $('mPrev').setAttribute('aria-label',t('prev'));$('mNext').setAttribute('aria-label',t('next'));document.title=t('app');$('share').textContent=t(wide()?'pdfDown':'share');if(!inst)$('install').hidden=true;
 }
 function render(){
-  $('title').textContent=view==='form'?(S.trips[cur.id]?t('edit'):t('newTrip').slice(2)):view==='preview'?t('print'):t('app');
+  $('title').textContent=view==='form'?(S.trips[cur.id]?t('edit'):t('newTrip').slice(2)):view==='preview'?t('print'):view==='builder'?t('builder'):t('app');
   badge();if(view==='list'||(view==='form'&&wide()))list();if(view==='report')report();
 }
+
+/* ---------- الدفع: متى ومن دفع (عمودان في الجدول) ---------- */
+const PD='תאריך תשלום',PB='שולם על ידי',UF=()=>S.fields.filter(f=>f!==PD&&f!==PB),pi=x=>[(x.extra||{})[PD]||'',(x.extra||{})[PB]||''];
+function payed(x,on,d,by){
+  if(on)[PD,PB].forEach(f=>{if(!S.fields.includes(f)){S.fields.push(f);S.addF.push(f);S.dropF=S.dropF.filter(q=>q!==f)}});
+  return{...x,paid:on,extra:{...x.extra,[PD]:on?d:'',[PB]:on?by:''}};
+}
+let payX=null,payCb=null,payEnd=null;
+function payDlg(x,done,end){ // done(رحلة جديدة) عند التأكيد أو الإلغاء، end() عند الرجوع دون تغيير
+  payX=x;payCb=done;payEnd=end;const[d,by]=pi(x);
+  $('payW').textContent=[x.customer,show(x.date),money(tot(x))].filter(Boolean).join('  ·  ');
+  $('pDate').value=d||iso(new Date());$('pBy').value=by||x.customer||'';$('pNo').hidden=!x.paid||!!end;
+  const n={};live().forEach(q=>{const b=pi(q)[1];if(b)n[b]=(n[b]||0)+1});
+  $('pSug').replaceChildren(...[...new Set([x.customer,...Object.keys(n).sort((a,b)=>n[b]-n[a])])].filter(Boolean).slice(0,5).map(q=>{const b=el('button','',q);b.type='button';b.onclick=()=>$('pBy').value=q;return b}));
+  $('pay').showModal();$('pOk').focus();
+}
+$('payF').onsubmit=e=>{e.preventDefault();const d=$('pDate').value,by=$('pBy').value.trim();if(!d||!by){toast(t(d?'needBy':'needDate'));$(d?'pBy':'pDate').focus();return}
+  payEnd=null;$('pay').close();payCb(payed(payX,true,d,by));toast(t('paySaved'))};
+$('pNo').onclick=()=>{payEnd=null;$('pay').close();payCb(payed(payX,false));toast(t('payOff'))};
+$('pX').onclick=()=>$('pay').close();
+$('pay').onclose=()=>{const f=payEnd;payEnd=null;if(f)f()};
+const payList=x=>payDlg(S.trips[x.id]||x,y=>put({...(S.trips[x.id]||y),paid:y.paid,extra:{...(S.trips[x.id]||y).extra,[PD]:pi(y)[0],[PB]:pi(y)[1]}}));
 
 /* ---------- القائمة ---------- */
 $('mPrev').onclick=()=>{month.setMonth(month.getMonth()-1);list()};
@@ -332,17 +416,18 @@ function table(l,box){
   const val={date:x=>x.date+(x.time||''),route:x=>[x.from,x.to].filter(Boolean).join(' ← '),total:tot,paid:x=>x.paid?1:0};
   let cols=[['date'],['time','low'],['customer','b'],['route'],['driver','low'],['vehicle','low'],['ref','low'],['qty','low n'],['priceD','low n'],['total','n b'],['paid']];
   const get=k=>val[k]||(x=>k==='priceD'?+x.price:k==='qty'?+x.qty:k.startsWith('+')?(x.extra||{})[k.slice(1)]||'':x[k]||'');
-  S.fields.forEach(f=>cols.splice(-3,0,['+'+f,'low']));
+  UF().forEach(f=>cols.splice(-3,0,['+'+f,'low']));
   const one=l.every(x=>+x.qty===1);cols=cols.filter(([k])=>['date','customer','route','total','paid'].includes(k)||(k==='qty'||k==='priceD'?!one:l.some(x=>get(k)(x)!=='')));
   const g=get(sortK),d=[...l].sort((a,b)=>{const x=g(a),y=g(b);return(typeof x==='number'?x-y:String(x).localeCompare(String(y),undefined,{numeric:true}))*sortD});
   const T0=el('table'),h=el('tr'),tb=el('tbody'),th=el('thead');
-  cols.forEach(([k,c])=>{const e=el('th',c),b=el('button','',(k[0]==='+'?k.slice(1):t(k))+(sortK===k?(sortD>0?' ▲':' ▼'):''));b.onclick=()=>{sortD=sortK===k?-sortD:1;sortK=k;render()};e.append(b);h.append(e)});
+  cols.forEach(([k,c])=>{const e=el('th',c),b=el('button','',lab(k)+(sortK===k?(sortD>0?' ▲':' ▼'):''));b.onclick=()=>{sortD=sortK===k?-sortD:1;sortK=k;render()};e.append(b);h.append(e)});
   d.forEach(x=>{const r=el('tr',cur&&view==='form'&&cur.id===x.id?'on':'');r.tabIndex=0;
-    cols.forEach(([k,c])=>{let e;if(k==='paid'){e=el('td',c);const b=el('button','pay'+(x.paid?' y':''),x.paid?t('paid'):t('unpaid'));b.onclick=v=>{v.stopPropagation();put({...x,paid:!x.paid})};e.append(b)}
+    cols.forEach(([k,c])=>{let e;if(k==='paid'){e=el('td',c);const b=el('button','pay'+(x.paid?' y':''),x.paid?t('paid'):t('unpaid'));b.onclick=v=>{v.stopPropagation();payList(x)};e.append(b);const q=pi(x);if(x.paid&&(q[0]||q[1])){e.append(el('span','pn',[show(q[0]),q[1]].filter(Boolean).join(' · ')));e.title=q.join(' ')}}
       else{const v=k==='date'?show(x.date):k==='total'?money(tot(x)):k==='priceD'?money(x.price):get(k)(x);e=el('td',c,v);e.title=v}r.append(e)});
     const open=()=>{if(okLeave())openForm(x)};r.onclick=open;r.onkeydown=e=>{if(e.key==='Enter'&&e.target===r)open()};tb.append(r)});
   th.append(h);T0.append(th,tb);const w=el('div','tw');w.append(T0);box.replaceChildren(w);
 }
+const own=k=>((S.conf.form||{}).labels||{})[k==='priceD'?'price':k],lab=k=>own(k)||(k[0]==='+'?k.slice(1):t(k));
 const loc=()=>S.cfg.lang==='ar'?'ar-EG-u-nu-latn':'he-IL';
 function hist(){
   const now=new Date(),e=new Date(Math.max(new Date(now.getFullYear(),now.getMonth(),1),month)),by={};
@@ -369,20 +454,52 @@ function list(){
     const c=el('div','trip'),o=el('button','open'),a=el('div','t1'),g=el('div','leg');
     a.append(el('span','',x.customer),el('span','',money(tot(x))));o.append(a);
     if(x.from||x.to){g.append(el('span','',x.from),el('i'),el('span','',x.to));o.append(g)}
-    const m=[x.time,x.vehicle,x.driver].filter(Boolean).join('  ·  ');if(m)o.append(el('div','t2',m));
+    const q0=pi(x)[1],m=[x.paid&&q0?t('payByS')+': '+q0:'',x.time,(x.photos||[]).length?x.photos.length+' '+t('pics'):'',x.vehicle,x.driver].filter(Boolean).join('  ·  ');if(m)o.append(el('div','t2',m));
     o.onclick=()=>openForm(x);
     const p=el('button','pay'+(x.paid?' y':''));p.innerHTML=ICON(x.paid);p.append(el('span','',x.paid?t('paid'):t('unpaid')));p.setAttribute('aria-pressed',!!x.paid);
-    p.onclick=()=>put({...x,paid:!x.paid});c.append(o,p);box.append(c);
+    const q=pi(x);if(x.paid&&q[0])p.append(el('small','',show(q[0]).slice(0,5)));p.onclick=()=>payList(x);c.append(o,p);box.append(c);
   });
 }
 
 /* ---------- النموذج ---------- */
 const F=new Proxy({},{get:(_,k)=>$('i-'+k)});
-TEXT.forEach(k=>{
-  const w=el('div'),l=el('label');l.htmlFor='i-'+k;l.dataset.t=k;$(k==='customer'||k==='item'?'g-who':k==='from'||k==='to'?'g-route':'g-car').append(w);const i=el('input');i.id='i-'+k;i.name=k;
-  w.append(l,i);
-  if(SUGGEST.includes(k)){const c=el('div','chips');c.id='s-'+k;c.hidden=true;w.append(c);i.onfocus=i.oninput=()=>suggest(k)}
+const BASE=['date','time',...TEXT,'qty','price','paid','notes'],Wr={},totalBox=el('div','total'),swap=el('button');
+totalBox.innerHTML='<span data-t="total"></span><span id="ft"></span>';swap.type='button';swap.id='swap';swap.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span data-t="swap"></span>';
+function field(k,type,id){
+  const w=el('div'),l=el('label'),i=el(type==='area'?'textarea':type==='list'?'select':'input');l.htmlFor=i.id=id;
+  if(type==='num'){i.type='number';i.inputMode='decimal';i.step='any'}else if(type==='date'||type==='time')i.type=type;
+  w.className=['num','date','time'].includes(type)?'half':type==='area'?'':'t';w.append(l,i);w.lab=l;return w;
+}
+BASE.forEach(k=>{
+  if(k==='paid'){const w=el('label','check'),i=el('input'),l=el('span');i.type='checkbox';i.id='i-paid';i.name='paid';w.append(i,l);w.lab=l;const z=Wr[k]=el('div'),b=el('button','paidby');b.type='button';b.id='paidBy';b.innerHTML='<span></span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>';z.append(w,b);z.lab=l;
+    const now=()=>({...cur,customer:F.customer.value.trim(),date:F.date.value,qty:F.qty.value,price:F.price.value,paid:i.checked}),set=y=>{cur.extra=y.extra;i.checked=y.paid;changed=true;payLine()};
+    i.onchange=()=>{if(i.checked)payDlg(now(),set,()=>{i.checked=false;payLine()});else set(payed(now(),false))};b.onclick=()=>payDlg(now(),set)}
+  else{const w=Wr[k]=field(k,k==='date'||k==='time'?k:k==='qty'||k==='price'?'num':k==='notes'?'area':'txt','i-'+k);if(k==='qty'||k==='price')w.children[1].min=0;w.children[1].name=k}
+  $('secs').append(Wr[k]);
+  if(SUGGEST.includes(k)){const c=el('div','chips'),i=$('i-'+k);c.id='s-'+k;c.hidden=true;Wr[k].append(c);i.onfocus=i.oninput=()=>suggest(k)}
 });
+$('secs').append(totalBox,swap);
+const DEF=()=>[{id:'a',f:['date','time','customer','item']},{id:'route',f:['from','to']},{id:'secPay',f:['qty','price','paid']},{id:'secCar',f:['driver','vehicle','ref','ref2']},{id:'secMore',f:['notes']}];
+const secName=s=>s.t!=null?s.t:s.id in T.ar?t(s.id):'';
+function form(){ // الأقسام كما بناها السائق، مع إضافة أي بند ناقص
+  const all=[...BASE,...UF().map(f=>'+'+f)],got=new Set(),secs=((S.conf.form||{}).secs||DEF()).map(s=>({...s,f:s.f.filter(k=>all.includes(k)&&!got.has(k)&&got.add(k))}));
+  if(!secs.length)secs.push({id:'x',t:'',f:[]});const z=secs[secs.length-1].f;
+  all.filter(k=>!got.has(k)).forEach(k=>{const n=z.indexOf('notes');n<0||k==='notes'?z.push(k):z.splice(n,0,k)});return secs;
+}
+function cf(){const c=S.conf.form||(S.conf.form={});['labels','hide','def','types','opts'].forEach(k=>c[k]=c[k]||{});c.secs=form();return c}
+const conf=k=>(S.conf.form||{})[k]||{};
+function payLine(){const b=$('paidBy');b.hidden=!F.paid.checked;const q=pi(cur);b.firstChild.textContent=q[0]||q[1]?t('paidAt')+' '+show(q[0])+' · '+t('payByS')+': '+q[1]:t('payAsk')}
+function layout(){
+  if(cur)payLine();
+  const hid=conf('hide');$('hold').replaceChildren(swap,totalBox,...Object.values(Wr)); // البنود المخفية تبقى هنا حتى تُحفظ قيمها
+  $('secs').replaceChildren(...form().map(s=>{
+    const ks=s.f.filter(k=>!hid[k]&&Wr[k]);if(!ks.length)return'';
+    const c=el('div','card'),n=secName(s),g=el('div','grid'),sw=ks.includes('from')&&!hid.to;
+    if(n||sw){const h=el('h2');h.append(el('span','',n));if(sw)h.append(swap);c.append(h)}
+    const hf=k=>k&&Wr[k].classList.contains('half');let run=0;ks.forEach((k,i)=>{Wr[k].classList.remove('solo');if(hf(k)){run++;if(run%2&&(!hf(ks[i+1])||k==='price'))Wr[k].classList.add('solo')}else run=0;if(k==='price')run=0});
+    ks.forEach(k=>{Wr[k].lab.textContent=k==='paid'&&!own(k)?t('paidQ'):lab(k);g.append(Wr[k]);if(k==='price')g.append(totalBox)});c.append(g);return c}));
+  [totalBox,swap].forEach(b=>{const q=b.querySelector('[data-t]');q.textContent=t(q.dataset.t)});
+}
 function suggest(k){
   SUGGEST.forEach(o=>{if(o!==k)$('s-'+o).hidden=true});
   const v=F[k].value.trim().toLowerCase(),n={},src=k==='from'||k==='to'?['from','to']:[k];
@@ -391,36 +508,40 @@ function suggest(k){
   const w=Object.keys(n).filter(w=>w.toLowerCase()!==v&&(!v||full||w.toLowerCase().includes(v))).sort((a,b)=>n[b]-n[a]).slice(0,6);
   c.replaceChildren(...w.map(s=>{const b=el('button','',s);b.type='button';b.onclick=()=>{F[k].value=s;c.hidden=true;changed=true};return b}));c.hidden=!w.length;
 }
-function calc(){$('ft').textContent=money(tot({qty:F.qty.value,price:F.price.value}))}
+function calc(){totalBox.lastChild.textContent=money(tot({qty:F.qty.value,price:F.price.value}))}
 F.qty.oninput=F.price.oninput=calc;
 function extras(v){
-  $('extras').replaceChildren(...S.fields.map((f,n)=>{const w=el('div'),h=el('div','fl'),l=el('label','',f),b=el('button','',t('hide')),i=el('input');
-    i.id=l.htmlFor='x-'+n;i.dataset.x=f;i.value=v[f]||'';b.type='button';b.setAttribute('aria-label',t('hide')+' '+f);
-    b.onclick=()=>{if(!confirm(t('hideQ')))return;const c=vals();S.fields=S.fields.filter(q=>q!==f);S.addF=S.addF.filter(q=>q!==f);if(!S.dropF.includes(f))S.dropF.push(f);persist();extras(c);sync()};
-    h.append(l,b);w.append(h,i);return w}));
-  $('fOld').hidden=!(S.cfg.key&&S.cfg.srv2===false&&S.fields.length);
+  Object.keys(Wr).forEach(k=>{if(k[0]==='+')delete Wr[k]});
+  UF().forEach((f,n)=>{const k='+'+f,ty=conf('types')[k]||'txt',w=field(k,ty,'x-'+n),i=w.children[1];
+    if(ty==='list')i.append(...['',...new Set([...(conf('opts')[k]||'').split(/[,،]/).map(q=>q.trim()).filter(Boolean),...(v[f]?[v[f]]:[])])].map(q=>new Option(q,q)));
+    i.dataset.x=f;i.value=v[f]||'';if((ty==='num'||ty==='date'||ty==='time')&&v[f]&&!i.value){i.type='text';i.value=v[f]}Wr[k]=w});
+  layout();$('fOld').hidden=!(S.cfg.key&&S.cfg.srv2===false&&UF().length);
 }
-const vals=()=>Object.fromEntries([...document.querySelectorAll('[data-x]')].map(i=>[i.dataset.x,i.value.trim()]));
+const vals=()=>Object.fromEntries(UF().filter(f=>Wr['+'+f]).map(f=>[f,Wr['+'+f].children[1].value.trim()]));
+function newField(f){
+  f=f.trim().replace(/\s+/g,' ');if(!f)return'';
+  if(S.fields.includes(f)||f===PD||f===PB||f==='__proto__'||f==='תמונות'||[...TEXT,'date','time','qty','priceD','total','paid','notes'].some(k=>T.ar[k]===f||T.he[k]===f)){toast(t('fDup'));return''}
+  S.fields.push(f);S.addF.push(f);S.dropF=S.dropF.filter(q=>q!==f);return f;
+}
 function addField(f){
-  f=f.trim().replace(/\s+/g,' ');if(!f)return $('fName').focus();
-  if(S.fields.includes(f)||f==='__proto__'||[...TEXT,'date','time','qty','priceD','total','paid','notes'].some(k=>T.ar[k]===f||T.he[k]===f))return toast(t('fDup'));
-  const c=vals();S.fields.push(f);S.addF.push(f);S.dropF=S.dropF.filter(q=>q!==f);persist();extras(c);$('fBox').hidden=true;$('fName').value='';
-  document.querySelector('#extras>div:last-child input').focus();sync();
+  const c=vals();f=newField(f);if(!f)return $('fName').focus();
+  persist();extras(c);$('fBox').hidden=true;$('fName').value='';Wr['+'+f].children[1].focus();sync();
 }
 $('fOpen').onclick=()=>{$('fBox').hidden=!$('fBox').hidden;$('fSug').replaceChildren(...t('sug').filter(f=>!S.fields.includes(f)).map(f=>{const b=el('button','',f);b.type='button';b.onclick=()=>addField(f);return b}));if(!$('fBox').hidden&&wide())$('fName').focus()};
 $('fAdd').onclick=()=>addField($('fName').value);
 $('fName').onkeydown=e=>{if(e.key==='Enter'&&!e.ctrlKey){e.preventDefault();addField(e.target.value)}};
-$('swap').onclick=()=>{const a=F.from.value;F.from.value=F.to.value;F.to.value=a;changed=true};
+swap.onclick=()=>{const a=F.from.value;F.from.value=F.to.value;F.to.value=a;changed=true};
 $('f').addEventListener('input',e=>{if(e.target.id!=='fName')changed=true});
 function openForm(x){
-  cur={...x};SUGGEST.forEach(k=>$('s-'+k).hidden=true);
+  cur={...x,photos:(x.photos||[]).map(p=>S.up[p]||p)};SUGGEST.forEach(k=>$('s-'+k).hidden=true);
   ['date','time',...TEXT,'qty','price','notes'].forEach(k=>F[k].value=x[k]==null?'':x[k]);
-  F.paid.checked=!!x.paid;extras(x.extra||{});$('fBox').hidden=true;changed=false;$('v-form').scrollTop=0;$('more').hidden=!S.trips[x.id];calc();go('form');if(wide()&&!S.trips[x.id])F.customer.focus();
+  F.paid.checked=!!x.paid;payLine();extras(x.extra||{});shots();$('fBox').hidden=true;changed=false;$('v-form').scrollTop=0;$('more').hidden=!S.trips[x.id];calc();go('form');if(wide()&&!S.trips[x.id])F.customer.focus({preventScroll:true});
 }
 $('new').onclick=()=>{if(okLeave()){$('toast').hidden=true;fresh()}};
 function fresh(date){
   const l=live().sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))[0]||{},he=S.cfg.lang==='he';
-  openForm({id:uid(),date:date||iso(new Date()),time:'',item:l.item||(he?'אוטובוס':'باص'),driver:l.driver||'',vehicle:l.vehicle||'',qty:1,price:'',paid:false});
+  const d=conf('def'),b={},ex={};for(const k in d)if(d[k]!==''){if(k[0]==='+'){if(S.fields.includes(k.slice(1)))ex[k.slice(1)]=d[k]}else b[k]=d[k]}
+  openForm({id:uid(),date:date||iso(new Date()),time:'',item:l.item||(he?'אוטובוס':'باص'),driver:l.driver||'',vehicle:l.vehicle||'',qty:1,price:'',paid:false,...b,extra:ex});
 }
 $('saveNew').onclick=()=>save(true);
 $('f').onsubmit=e=>{e.preventDefault();save()};
@@ -430,13 +551,14 @@ function save(more){
   if(!F.customer.value.trim())return bad('customer','needCust');
   for(const k of['qty','price'])if(F[k].validity.badInput||+F[k].value<0)return bad(k,'badNum');
   const x={id:cur.id,date:F.date.value,time:F.time.value,qty:+F.qty.value||0,price:+F.price.value||0,paid:F.paid.checked,notes:F.notes.value.trim()};
-  TEXT.forEach(k=>x[k]=F[k].value.trim());x.extra={...cur.extra,...vals()};
+  TEXT.forEach(k=>x[k]=F[k].value.trim());x.extra={...cur.extra,...vals()};x.photos=(cur.photos||[]).map(p=>S.up[p]||p);
+  S.trash.push(...((S.trips[x.id]||{}).photos||[]).filter(p=>!isL(p)&&!x.photos.includes(p)));
   month=new Date(+x.date.slice(0,4),+x.date.slice(5,7)-1,1);$('q').value='';
   toast(t('saved'));changed=false;put(x);if(more)fresh(x.date);else leave();
 }
 function leave(){cur=null;changed=false;view='list';location.replace('#list')}
-$('del').onclick=()=>{if(confirm(t('delQ'))){const id=cur.id;delete S.lines[id];leave();toast(t('deleted'));put({id,deleted:true})}};
-$('rep').onclick=()=>{if(!okLeave())return;const x=S.trips[cur.id];cur=null;openForm({...x,id:uid(),date:iso(new Date()),paid:false,ref:'',ref2:''});changed=true;toast(t('repeated'))};
+$('del').onclick=()=>{if(confirm(t('delQ'))){const id=cur.id;delete S.lines[id];S.trash.push(...(S.trips[id].photos||[]).filter(p=>!isL(p)));leave();toast(t('deleted'));put({id,deleted:true})}};
+$('rep').onclick=()=>{if(!okLeave())return;const x=S.trips[cur.id];cur=null;openForm({...x,id:uid(),date:iso(new Date()),paid:false,ref:'',ref2:'',photos:[],extra:{...x.extra,[PD]:'',[PB]:''}});changed=true;toast(t('repeated'))};
 $('prt').onclick=()=>{if(!okLeave())return;doc={type:'trip',list:[S.trips[cur.id]]};preview()};
 
 /* ---------- الكشف ---------- */
@@ -455,10 +577,10 @@ $('lx').onclick=()=>excel([...shown].reverse());
 $('lp').onclick=()=>{if(!shown.length)return toast(t('nothing'));if(!okLeave())return;const m=iso(month).slice(0,8);doc={type:'report',list:[...shown].reverse(),cust:'',f:m+'01',to:iso(new Date(month.getFullYear(),month.getMonth()+1,0))};preview()};
 function excel(l){
   if(!l.length)return toast(t('nothing'));
-  const k=['time',...TEXT],n=l.length+1,head=[t('date'),...k.map(t),t('qty'),t('priceD'),t('total'),t('paid'),t('notes'),...S.fields];
-  const rows=l.map((x,i)=>[{d:x.date},...k.map(c=>x[c]||''),+x.qty||0,{m:+x.price||0},{f:'K'+(i+2)+'*L'+(i+2),v:tot(x)},x.paid?t('yes'):t('no'),x.notes||'',...S.fields.map(f=>(x.extra||{})[f]||'')]);
+  const k=['time',...TEXT],n=l.length+1,pic=l.some(x=>(x.photos||[]).some(p=>!isL(p))),head=[lab('date'),...k.map(lab),lab('qty'),lab('priceD'),t('total'),lab('paid'),t('payDate'),t('payByS'),lab('notes'),...UF().map(f=>lab('+'+f)),...(pic?[t('photos')]:[])];
+  const rows=l.map((x,i)=>[{d:x.date},...k.map(c=>x[c]||''),+x.qty||0,{m:+x.price||0},{f:'K'+(i+2)+'*L'+(i+2),v:tot(x)},x.paid?t('yes'):t('no'),x.paid&&pi(x)[0]?{d:pi(x)[0]}:'',x.paid?pi(x)[1]:'',x.notes||'',...UF().map(f=>(x.extra||{})[f]||''),...(pic?[(x.photos||[]).filter(p=>!isL(p)).map(p=>'https://drive.google.com/file/d/'+p+'/view').join(' ')]:[])]);
   rows.push([{b:t('total')},...Array(11).fill(''),{f:'SUM(M2:M'+n+')',v:sumOf(l),b:1}]);
-  const c=[12,8,22,12,18,18,14,20,12,12,8,11,12,9,26];
+  const c=[12,8,22,12,18,18,14,20,12,12,8,11,12,9,13,20,26];
   give(new File([xlsx(head,rows,c,n)],'trips_'+l[0].date+'_'+l[l.length-1].date+'.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
 }
 const colN=i=>(i>25?String.fromCharCode(64+Math.floor(i/26)):'')+String.fromCharCode(65+i%26);
@@ -494,28 +616,29 @@ let doc=null,pdf=null;const W=1240,H=1754,M=60;
 function preview(){$('ed').hidden=true;$('v-preview').classList.remove('edit');$('edit').setAttribute('aria-expanded',false);$('dl').value=S.cfg.doc||'he';build();go('preview')}
 $('dl').onchange=()=>{S.cfg.doc=$('dl').value;persist();build();if(!$('ed').hidden)editor()};
 /* نصوص الورقة التي عدّلها السائق: لكل لغة ونوع ورقة */
-function tpl(){const k=$('dl').value+'-'+doc.type;return S.tpl[k]||(S.tpl[k]={title:'',labels:{},hide:{},foot:''})}
+function tpl(){const k=$('dl').value+'-'+doc.type;return S.conf.tpl[k]||(S.conf.tpl[k]={title:'',cap:'',labels:{},hide:{},foot:''})}
 function rowsOf(D){
   const x=doc.list[0],T0=tpl();
-  return[['date',show(x.date)],['time',x.time],...TEXT.map(k=>[k,x[k]]),['qty',x.qty],['priceD',money(x.price)],['paid',x.paid?D.yes:D.no],...S.fields.map(f=>['+'+f,(x.extra||{})[f]]),['notes',x.notes]]
-    .map(([k,v])=>({k,v:v==null?'':v,def:k[0]==='+'?k.slice(1):D[k],label:T0.labels[k]||(k[0]==='+'?k.slice(1):D[k]),hide:!!T0.hide[k]}));
+  return[['date',show(x.date)],['time',x.time],...TEXT.map(k=>[k,x[k]]),['qty',x.qty],['priceD',money(x.price)],['paid',x.paid?D.yes:D.no],...(x.paid?[['+'+PD,show(pi(x)[0])],['+'+PB,pi(x)[1]]]:[]),...UF().map(f=>['+'+f,(x.extra||{})[f]]),['notes',x.notes]]
+    .map(([k,v,,g=own(k)||(k==='+'+PD?D.payDate:k==='+'+PB?D.payByS:k[0]==='+'?k.slice(1):D[k])])=>({k,v:v==null?'':v,def:g,label:T0.labels[k]||g,hide:!!T0.hide[k]}));
 }
 let bt=0;const later=()=>{clearTimeout(bt);bt=setTimeout(()=>{bt=0;build()},250)},flush=()=>{if(bt){clearTimeout(bt);bt=0;build()}};
 $('edit').onclick=()=>{const on=$('ed').hidden;$('ed').hidden=!on;$('v-preview').classList.toggle('edit',on);$('edit').setAttribute('aria-expanded',on);if(on)editor()};
 function editor(){
   const D=T[$('dl').value],P=tpl(),box=$('ed'),out=[],x=doc.list[0],id=x.id;
-  const inp=(v,ph,fn,tag='input')=>{const i=el(tag);i.value=v;i.placeholder=ph;i.setAttribute('aria-label',ph);i.oninput=()=>{fn(i.value);later()};i.onchange=()=>persist();return i};
+  const inp=(v,ph,fn,tag='input')=>{const i=el(tag);i.value=v;i.placeholder=ph;i.setAttribute('aria-label',ph);i.oninput=()=>{fn(i.value);later()};i.onchange=()=>touch();return i};
   const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',XX='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  const eye=(k,row)=>{const b=el('button');b.innerHTML=EYE;b.setAttribute('aria-label',t('eHide'));const f=()=>{row.classList.toggle('off',!!P.hide[k]);b.setAttribute('aria-pressed',!P.hide[k])};b.onclick=()=>{if(P.hide[k])delete P.hide[k];else P.hide[k]=1;f();persist();build()};f();return b};
+  const eye=(k,row)=>{const b=el('button');b.innerHTML=EYE;b.setAttribute('aria-label',t('eHide'));const f=()=>{row.classList.toggle('off',!!P.hide[k]);b.setAttribute('aria-pressed',!P.hide[k])};b.onclick=()=>{if(P.hide[k])delete P.hide[k];else P.hide[k]=1;f();touch();build()};f();return b};
   const label=(k,def)=>{const i=inp(P.labels[k]||def,t('eName'),v=>{v=v.trim();if(v&&v!==def)P.labels[k]=v;else delete P.labels[k]});i.className='l';i.maxLength=40;return i};
   const set=(k,v,save)=>{const c={...(S.trips[id]||x)};if(k[0]==='+')c.extra={...c.extra,[k.slice(1)]:v};else c[k]=v;doc.list[0]=c;if(save){edited=true;put(c)}later()};
-  out.push(el('h2','',t('eTitle')),inp(P.title||D[doc.type==='trip'?'dTrip':'dReport'],t('eTitle'),v=>P.title=v.trim()));
+  out.push(el('h2','',t('eTitle')),inp(P.title||D[doc.type==='trip'?'dTrip':'dReport'],t('eTitle'),v=>P.title=v.trim()),el('h2','',t('eCap')),inp(P.cap||D[doc.type==='trip'?'capT':'capR'],t('eCap'),v=>P.cap=v.trim()));
+  if(doc.type!=='trip'){const w=el('div','er');w.append(label('sign',D.signR),el('span'),eye('sign',w));out.push(el('h2','',D.repNo),inp(doc.no||repNo(),D.repNo,v=>doc.no=v.trim()),el('h2','',D.sign),w)}
   if(doc.type==='trip'){
     out.push(el('h2','',t('eRows')),el('p','hint',t('eRowsH')));
     rowsOf(D).forEach(q=>{const w=el('div','er'),k=q.k;let i;
-      const raw=k==='priceD'?x.price:k==='date'?x.date:q.v;
-      if(k==='paid'){i=el('select');i.append(new Option(D.yes,'1'),new Option(D.no,''));i.value=x.paid?'1':'';i.onchange=()=>set('paid',!!i.value,1)}
-      else{i=el('input');i.value=raw;const num=k==='qty'||k==='priceD';if(num){i.type='number';i.inputMode='decimal';i.min=0;i.step='any'}else if(k==='date'||k==='time')i.type=k;
+      const raw=k==='priceD'?x.price:k==='date'?x.date:k==='+'+PD?pi(x)[0]:q.v;
+      if(k==='paid'){i=el('select');i.append(new Option(D.yes,'1'),new Option(D.no,''));i.value=x.paid?'1':'';i.onchange=()=>{const c=S.trips[id]||x,go2=y=>{edited=true;put(y);doc.list[0]=y;editor();later()};if(i.value)payDlg(c,go2,()=>i.value='');else go2(payed(c,false))}}
+      else{i=el('input');i.value=raw;const num=k==='qty'||k==='priceD';if(num){i.type='number';i.inputMode='decimal';i.min=0;i.step='any'}else if(k==='date'||k==='time')i.type=k;else if(k==='+'+PD)i.type='date';
         const val=()=>num?(i.validity.badInput||+i.value<0?null:+i.value||0):(k==='date'||k==='customer')&&!i.value.trim()?null:i.value.trim(),key=k==='priceD'?'price':k;
         i.oninput=()=>{const v=val();if(v!==null)set(key,v)};i.onchange=()=>{const v=val();if(v!==null)return set(key,v,1);const o=S.trips[id]||x;i.value=o[key];doc.list[0]=o;later();toast(t(num?'badNum':k==='date'?'needDate':'needCust'))}}
       i.setAttribute('aria-label',q.def);w.append(label(k,q.def),i,eye(k,w));out.push(w)});
@@ -525,7 +648,8 @@ function editor(){
     const add=el('button','sec',t('eLine'));add.id='eAdd';add.onclick=()=>{(S.lines[id]=S.lines[id]||[]).push(['','']);persist();editor();const z=box.querySelectorAll('[data-line] input');z[z.length-2].focus()};out.push(add);
   }
   out.push(el('h2','',t('eFoot')),inp(P.foot,t('eFootP'),v=>P.foot=v,'textarea'));
-  const rs=el('button','sec',t('eReset'));rs.id='eReset';rs.onclick=()=>{if(!confirm(t('eResetQ')))return;delete S.tpl[$('dl').value+'-'+doc.type];persist();editor();build()};out.push(rs);
+  const sg=el('button','sec',t('eSug'));sg.onclick=()=>{P.foot=(P.foot.trim()?P.foot.trim()+'\n':'')+D.sugT;touch();editor();build()};sg.id='eSug';out.push(sg);
+  const rs=el('button','sec',t('eReset'));rs.id='eReset';rs.onclick=()=>{if(!confirm(t('eResetQ')))return;delete S.conf.tpl[$('dl').value+'-'+doc.type];touch();editor();build()};out.push(rs);
   const y=box.scrollTop;box.replaceChildren(...out);box.scrollTop=y;
 }
 function build(){
@@ -536,56 +660,76 @@ function build(){
 }
 $('share').onclick=()=>{flush();give(pdf)};
 $('doPrint').onclick=async()=>{flush();await Promise.all([...$('printArea').children].map(i=>i.decode().catch(()=>{})));print()};
-function paper(D,title){
-  const c=el('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
-  g.direction='rtl';g.textBaseline='alphabetic';g.fillStyle='#f9b915';g.fillRect(0,0,W,14);g.fillStyle='#d5dfeb';g.fillRect(M,182,W-2*M,2);
-  let x=W-M;if(LOGO.complete&&LOGO.naturalWidth&&location.protocol!=='file:'){g.save();g.beginPath();g.moveTo(x-80,46);g.arcTo(x,46,x,150,24);g.arcTo(x,150,x-104,150,24);g.arcTo(x-104,150,x-104,46,24);g.arcTo(x-104,46,x,46,24);g.closePath();g.clip();g.drawImage(LOGO,x-104,46,104,104);g.restore();x-=128}
-  txt(g,title,x,116,50,1,'right',560);
-  if(S.cfg.biz)txt(g,S.cfg.biz,M,S.cfg.phone?92:112,34,1,'left',440);if(S.cfg.phone)txt(g,'\u2066'+S.cfg.phone+'\u2069',M,136,27,0,'left',440,'#4a5d79');
-  return[c,g];
+const INK='#1b2a44',MUT='#5d6f8c',ORG='#e08a00',BUSP='M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 16zM4 11.500h16M12 4v7.500M6.500 17.500V20M17.500 17.500V20M7.500 14.500h.01M16.500 14.500h.01M2 8.500v3M22 8.500v3';
+function rr(g,x,y,w,h,q,fill,stroke){g.beginPath();g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function arrow(g,x,y){g.strokeStyle=ORG;g.lineWidth=3;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(x,y);g.lineTo(x-26,y);g.moveTo(x-18,y-7);g.lineTo(x-26,y);g.lineTo(x-18,y+7);g.stroke()}
+function paper(D,P,trip){ // الترويسة: العنوان يمينًا، والناقل يسارًا
+  const c=el('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.direction='rtl';g.textBaseline='alphabetic';
+  txt(g,P.cap||D[trip?'capT':'capR'],W-M,72,23,1,'right',560,ORG);txt(g,P.title||D[trip?'dTrip':'dReport'],W-M,136,54,1,'right',600);
+  rr(g,M,62,84,84,20,'#fff6dc','#f8dc92');g.save();g.translate(M+14,76);g.scale(56/24,56/24);g.strokeStyle=ORG;g.lineWidth=1.700;g.lineCap=g.lineJoin='round';g.stroke(new Path2D(BUSP));g.restore();
+  const b=S.cfg.biz,f=S.cfg.phone;if(b)txt(g,b,M+104,f?98:116,36,1,'left',390);if(f)txt(g,'\u2066'+f+'\u2069',M+104,b?138:116,27,0,'left',390,MUT);
+  line(g,182,4);return[c,g];
 }
+function footers(D,pages){pages.forEach((c,i)=>{const g=c.getContext('2d');line(g,H-88,2,'#dde4ed');
+  txt(g,[S.cfg.biz,S.cfg.phone&&D.telL+': \u2066'+S.cfg.phone+'\u2069'].filter(Boolean).join('  •  '),W-M,H-46,22,0,'right',800,MUT);txt(g,D.page+' '+(i+1)+' / '+pages.length,M,H-46,22,0,'left',300,MUT)});return pages}
+function sumBox(g,y,label,small,amount,sub){
+  const h=sub?128:104;rr(g,M,y,W-2*M,h,16,'#fff9e8','#f8dc92');g.save();rr(g,M,y,W-2*M,h,16);g.clip();g.fillStyle='#f5a800';g.fillRect(W-M-10,y,10,h);g.restore();
+  txt(g,label,W-M-36,y+(sub?56:66),36,1,'right',480);const w=g.measureText(label).width;if(small)txt(g,small,W-M-54-Math.min(w,480),y+(sub?55:65),25,0,'right',420,MUT);if(sub)txt(g,sub,W-M-36,y+100,26,1,'right',620,'#0f6b45');
+  txt(g,amount,M+30,y+h/2+17,46,1,'left',420);return y+h}
+const NW=690,tailH=(g,P)=>{if(!P.foot.trim())return P.hide.sign?0:130;font(g,25,0);return Math.max(P.hide.sign?0:130,60+Math.min(10,wrap(g,P.foot,NW).length)*36+16)};
+function tail(g,y,P,D,def){ // ملاحظات يمينًا، وتوقيع يسارًا
+  if(P.foot.trim()){txt(g,D.notesT,W-M,y+26,26,1);font(g,25,0);wrap(g,P.foot,NW).slice(0,10).forEach((l,i)=>txt(g,l,W-M,y+66+i*36,25,0,'right',NW+20,MUT))}
+  if(!P.hide.sign){g.strokeStyle='#8b9ab0';g.lineWidth=2;g.setLineDash([5,6]);g.beginPath();g.moveTo(M,y+74);g.lineTo(M+340,y+74);g.stroke();g.setLineDash([]);txt(g,P.labels.sign||def,M+170,y+110,25,1,'center',330,MUT)}}
 function line(g,y,w=1,col='#1c2636'){g.fillStyle=col;g.fillRect(M,y,W-2*M,w)}
 const font=(g,s,b)=>g.font=(b?'700 ':'400 ')+s+'px Rubik,system-ui,-apple-system,Arial,sans-serif';
-const LOGO=new Image();LOGO.src='icon-192.png';
 function txt(g,s,x,y,size,b,al='right',max,col='#1b2a44'){
   font(g,size,b);g.fillStyle=col;g.textAlign=al;s=String(s==null?'':s);
   if(max&&g.measureText(s).width>max){while(s&&g.measureText(s+'…').width>max)s=s.slice(0,-1);s+='…'}g.fillText(s,x,y)}
 function wrap(g,s,max){const o=[];String(s||'').split('\n').forEach(p=>{let l='';p.split(' ').forEach(w=>{while(g.measureText(w).width>max){let n=w.length;while(n>1&&g.measureText(w.slice(0,n)).width>max)n--;if(l){o.push(l);l=''}o.push(w.slice(0,n));w=w.slice(n)}const k=l?l+' '+w:w;if(g.measureText(k).width>max){o.push(l);l=w}else l=k});o.push(l)});return o}
-function foot(g,s,y0){ // نص ثابت أسفل الورقة، من الأسفل إلى الأعلى
-  if(!s.trim())return;font(g,27,0);wrap(g,s,W-2*M).slice(0,8).forEach((l,i)=>txt(g,l,W-M,y0+i*38,27))}
-const footH=(g,s)=>{if(!s.trim())return 0;font(g,27,0);return Math.min(8,wrap(g,s,W-2*M).length)*38+24};
 function drawTrip(D){
-  const x=doc.list[0],P=tpl(),title=P.title||D.dTrip,pages=[];let[c,g]=paper(D,title);pages.push(c);let y=260;
-  const next=()=>{[c,g]=paper(D,title);pages.push(c);y=260};
-  const rows=rowsOf(D).filter(q=>!q.hide&&q.v!=='').map(q=>[q.label,q.v]).concat((S.lines[x.id]||[]).filter(n=>n[0].trim()||n[1].trim()));
-  rows.forEach(([l,v])=>{
-    font(g,32,0);wrap(g,v,W-2*M-300).forEach((q,i)=>{
-      if(y>H-160)next();
-      if(!i)txt(g,l,W-M,y,32,1,'right',285);txt(g,q,W-M-300,y,32);y+=46});
-    line(g,y-18,1,'#c9d0d9');y+=26});
-  const fh=footH(g,P.foot),sg=!P.hide.sign;
-  if(!P.hide.total){if(y>H-300-fh)next();
-    g.fillStyle='#fff3cf';g.fillRect(M,y,W-2*M,100);txt(g,P.labels.total||D.total,W-M-24,y+66,42,1,'right',600);txt(g,money(tot(x)),M+24,y+66,42,1,'left');y+=130}
-  if(y>H-170-fh)next();
-  foot(g,P.foot,H-(sg?180:90)-fh+40);
-  if(sg)txt(g,(P.labels.sign||D.sign)+': ____________________',M,H-90,30,0,'left',700);return pages;
+  const x=doc.list[0],P=tpl(),pages=[];let c,g,y;const next=()=>{[c,g]=paper(D,P,1);pages.push(c);y=222},LW=310;next();
+  rowsOf(D).filter(q=>!q.hide&&q.v!=='').map(q=>[q.label,q.v]).concat((S.lines[x.id]||[]).filter(n=>n[0].trim()||n[1].trim())).forEach(([l,v],n)=>{
+    font(g,31,0);let ls=wrap(g,v,W-2*M-LW-30);
+    while(ls.length){const fit=Math.floor((H-120-y-30)/42);if(fit<1){next();font(g,31,0);continue}
+      const part=ls.splice(0,fit),h=part.length*42+26;g.fillStyle=n%2?'#fafbfd':'#fff';g.fillRect(M,y,W-2*M,h);g.fillStyle='#fff3cf';g.fillRect(W-M-LW,y,LW,h);line(g,y+h-1,1,'#dde4ed');
+      txt(g,l,W-M-22,y+43,29,1,'right',LW-36);part.forEach((q,i)=>txt(g,q,W-M-LW-26,y+43+i*42,31));y+=h}});
+  y+=30;if(!P.hide.total){if(y+110>H-110)next();y=sumBox(g,y,P.labels.total||D.total,'',money(tot(x)))+34}
+  const th=tailH(g,P);if(th){if(y+th>H-100)next();tail(g,y,P,D,D.sign)}
+  return footers(D,pages);
 }
 function drawReport(D){
-  const one=doc.cust,cols=[['date',160],...(one?[]:[['customer',195]]),['route',one?435:265],['vehicle',215],['qty',85],['priceD',one?110:95],['total',one?115:105]];
-  const per=doc.type&&tpl().foot.trim()?18:24,n=Math.ceil(doc.list.length/per),out=[];
-  for(let p=0;p<n;p++){
-    const[c,g]=paper(D,tpl().title||D.dReport);let y=240;
-    if(one){txt(g,D.customer+': '+one,W-M,y,32,1,'right',W-2*M);y+=48}
-    txt(g,D.period+': '+[show(doc.f),show(doc.to)].filter(Boolean).join(' – '),W-M,y,28);y+=34;
-    g.fillStyle='#fff3cf';g.fillRect(M,y,W-2*M,50);let x=W-M;
-    cols.forEach(([k,w])=>{txt(g,D[k],x-8,y+34,25,1,'right',w-14);x-=w});y+=50;
-    doc.list.slice(p*per,p*per+per).forEach(r=>{
-      x=W-M;const v={date:show(r.date),customer:r.customer,route:[r.from,r.to].filter(Boolean).join(' ← '),vehicle:r.vehicle,qty:r.qty,priceD:(+r.price).toLocaleString('en-US'),total:tot(r).toLocaleString('en-US')};
-      cols.forEach(([k,w])=>{txt(g,v[k],x-8,y+34,24,0,'right',w-14);x-=w});y+=48;line(g,y,1,'#c9d0d9')});
-    if(p===n-1){y+=24;g.fillStyle='#fff3cf';g.fillRect(M,y,W-2*M,90);txt(g,D.sum+' ('+doc.list.length+' '+D.trips+')',W-M-24,y+58,36,1);txt(g,money(sumOf(doc.list)),M+24,y+58,38,1,'left');const fh=footH(g,tpl().foot);foot(g,tpl().foot,H-100-fh+20)}
-    txt(g,D.page+' '+(p+1)+' / '+n,W/2,H-60,24,0,'center');out.push(c)}
-  return out;
+  const one=doc.cust,P=tpl(),L=doc.list,pages=[],cols=[['date',162],...(one?[]:[['customer',200]]),['route',one?446:246],['vehicle',176],['qty',86],['priceD',122],['total',128]];
+  let c,g,y;const LH=32,head=()=>{let x=W-M;rr(g,M,y,W-2*M,58,12,'#fff0c2');g.fillStyle='#fff0c2';g.fillRect(M,y+30,W-2*M,28);g.fillStyle='#f5b91f';g.fillRect(M,y+56,W-2*M,3);
+    cols.forEach(([k,w])=>{const mid=k==='qty';txt(g,D[k],mid?x-w/2:x-12,y+38,24,1,mid?'center':'right',mid?w:w-16);x-=w});y+=59};
+  const next=()=>{[c,g]=paper(D,P,0);pages.push(c);y=216;
+    if(pages.length===1){rr(g,M,y,W-2*M,78,14,'#f6f8fb','#dde4ed');const cell=(l,v,x,al)=>{txt(g,l+':',x,y+49,24,0,al,300,MUT)};
+      let x=W-M-26;const put2=(l,v,max)=>{cell(l,v,x,'right');const w=g.measureText(l+':').width+12;txt(g,v,x-w,y+49,25,1,'right',max);x-=w+Math.min(max,g.measureText(v).width)+44};
+      const per=[show(doc.f),show(doc.to)].filter(Boolean).join(' – ');if(per)put2(D.period,per,330);put2(D.issued,show(iso(new Date())),170);put2(D.repNo,'\u2066'+(doc.no||repNo())+'\u2069',200);y+=78;
+      if(one){txt(g,D.customer+': '+one,W-M,y+52,32,1,'right',W-2*M);y+=54}}
+    y+=26;head()};
+  next();
+  L.forEach((q,n)=>{
+    font(g,25,1);const cu=one?[]:wrap(g,q.customer,180).slice(0,4);font(g,25,0);const rw=cols.find(k=>k[0]==='route')[1]-24,ve=wrap(g,q.vehicle,168).slice(0,3),fr=q.from?wrap(g,q.from,rw-40).slice(0,3):[],to=q.to?wrap(g,q.to,rw).slice(0,3):[];
+    const flat=fr.length===1&&to.length===1&&g.measureText(fr[0]).width+g.measureText(to[0]).width+52<=rw,rl=flat?1:fr.length+to.length,pd=q.paid?1:0,h=Math.max(1,cu.length,ve.length,rl,1+pd)*LH+34;
+    if(y+h>H-110)next();
+    if(n%2){g.fillStyle='#fafbfd';g.fillRect(M,y,W-2*M,h)}line(g,y+h-1,1,'#dde4ed');const top=k=>y+h/2-(k*LH)/2+25;let x=W-M;
+    cols.forEach(([k,w])=>{const X=x-12,m=w-16;
+      if(k==='date')txt(g,show(q.date),X,top(1),24,0,'right',m);
+      else if(k==='customer')cu.forEach((l,i)=>txt(g,l,X,top(cu.length)+i*LH,25,1,'right',m));
+      else if(k==='vehicle')ve.forEach((l,i)=>txt(g,l,X,top(ve.length)+i*LH,24,0,'right',w-8,MUT));
+      else if(k==='route'){let Y=top(rl);if(flat){txt(g,fr[0],X,Y,25);let a=X-g.measureText(fr[0]).width-12;arrow(g,a,Y-9);txt(g,to[0],a-38,Y,25)}
+        else{fr.forEach((l,i)=>{txt(g,l,X,Y,25);if(i===fr.length-1&&to.length)arrow(g,X-g.measureText(l).width-12,Y-9);Y+=LH});to.forEach(l=>{txt(g,l,X,Y,25);Y+=LH})}}
+      else if(k==='qty')txt(g,q.qty,x-w/2,top(1),25,0,'center',m);
+      else if(k==='priceD')txt(g,money(q.price),X,top(1),24,0,'right',m,MUT);
+      else{txt(g,money(tot(q)),X,top(1+pd),26,1,'right',m);if(pd){const d=pi(q)[0];txt(g,D.paid+(d?' '+show(d).slice(0,5):''),X,top(2)+LH,20,1,'right',m,'#0f6b45')}}
+      x-=w});y+=h});
+  y+=28;const qn=L.reduce((a,q)=>a+(+q.qty||0),0),un=L.filter(q=>!q.paid),some=un.length<L.length,all=sumOf(L),bal=sumOf(un);
+  if(y+140>H-110)next2();function next2(){[c,g]=paper(D,P,0);pages.push(c);y=222}
+  y=sumBox(g,y,D.sum,'('+L.length+' '+D.trips+(qn!==L.length?' / '+qn+' '+D.qty:'')+')',money(all),some?D.paid+': '+money(all-bal)+'   •   '+D.left+': '+money(bal):'')+36;
+  const th=tailH(g,P);if(th){if(y+th>H-100)next2();tail(g,y,P,D,D.signR)}
+  return footers(D,pages);
 }
+const repNo=()=>(doc.f||doc.list[doc.list.length-1].date).slice(0,7);
 function toPdf(imgs){
   const parts=[],off=[];let len=0;const add=b=>{const u=typeof b==='string'?Uint8Array.from(b,c=>c.charCodeAt(0)):b;parts.push(u);len+=u.length},obj=(n,s)=>{off[n]=len;add(n+' 0 obj\n'+s)};
   add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
@@ -598,6 +742,43 @@ function toPdf(imgs){
   return new Blob(parts);
 }
 
+/* ---------- بناء النموذج ---------- */
+$('goBuild').onclick=()=>go('builder');
+let openK='';
+function builder(){
+  const c=cf(),I=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>',box=$('bd');
+  const ib=(p,name,fn,dis)=>{const b=el('button','ib');b.innerHTML=I(p);b.setAttribute('aria-label',name);b.title=name;b.onclick=fn;b.disabled=!!dis;return b};
+  const move=(si,i,d)=>{const f=c.secs[si].f,k=f[i];f.splice(i,1);if(i+d<0)c.secs[si-1].f.push(k);else if(i+d>f.length)c.secs[si+1].f.unshift(k);else f.splice(i+d,0,k);touch();builder()};
+  const types=()=>{const s=el('select');s.append(...['txt','num','date','time','list'].map(k=>new Option(t(k),k)));s.setAttribute('aria-label',t('type'));return s};
+  const out=c.secs.map((s,si)=>{
+    const card=el('div','card'),h=el('div','bh'),ti=el('input');ti.value=secName(s);ti.placeholder=t('secT');ti.setAttribute('aria-label',t('secT'));ti.maxLength=40;ti.onchange=()=>{s.t=ti.value.trim();touch()};h.append(ti);
+    if(c.secs.length>1)h.append(ib('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',t('delSec'),()=>{const to=c.secs[si?si-1:1].f;si?to.push(...s.f):to.unshift(...s.f);c.secs.splice(si,1);touch();builder()}));
+    card.append(h);
+    s.f.forEach((k,i)=>{
+      const x=k[0]==='+',must=k==='date'||k==='customer',w=el('div','br'+(c.hide[k]?' off':'')),r=el('div','in'),n=el('input');w.dataset.k=k;
+      n.value=k==='paid'&&!own(k)?t('paidQ'):lab(k);n.maxLength=40;n.setAttribute('aria-label',t('eName'));n.onchange=()=>{const v=n.value.trim(),d=x?k.slice(1):t(k);if(v&&v!==d)c.labels[k]=v;else{delete c.labels[k];n.value=d}touch()};
+      const gear=ib('<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/>',t('more'),()=>{openK=openK===k?'':k;builder()},k==='date'||k==='paid');gear.setAttribute('aria-expanded',openK===k);
+      r.append(n,ib('<path d="M12 19V5M6 11l6-6 6 6"/>',t('up'),()=>move(si,i,-1),!si&&!i),ib('<path d="M12 5v14M6 13l6 6 6-6"/>',t('down'),()=>move(si,i,1),si===c.secs.length-1&&i===s.f.length-1),gear,
+        x?ib('<path d="M6 6l12 12M18 6L6 18"/>',t('remF'),()=>{if(!confirm(t('hideQ')))return;const f=k.slice(1);S.fields=S.fields.filter(q=>q!==f);S.addF=S.addF.filter(q=>q!==f);if(!S.dropF.includes(f))S.dropF.push(f);touch();builder()})
+         :ib('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',t('eHide'),()=>{if(c.hide[k])delete c.hide[k];else c.hide[k]=1;touch();builder()},must));
+      w.append(r);
+      if(openK===k){
+        const b=el('div','bx'),add=(nm,e)=>{const l=el('label','',nm);l.append(e);e.style.marginTop='4px';b.append(l)},ty=c.types[k]||'txt';
+        if(x){const sel=types();sel.value=ty;sel.onchange=()=>{c.types[k]=sel.value;touch();builder()};add(t('type'),sel);
+          if(ty==='list'){const o=el('input');o.value=c.opts[k]||'';o.onchange=()=>{c.opts[k]=o.value.trim();touch()};add(t('opts'),o)}}
+        const d=el('input');d.value=c.def[k]||'';if(k==='qty'||k==='price'||ty==='num'){d.type='number';d.step='any';d.min=0}else if(k==='time'||ty==='time')d.type='time';else if(ty==='date')d.type='date';
+        d.onchange=()=>{const v=d.value.trim();if(v)c.def[k]=v;else delete c.def[k];touch()};add(t('defV'),d);w.append(b);
+      }
+      card.append(w)});
+    const a=el('form','badd'),ni=el('input'),sel=types(),go1=el('button','sec',t('add'));ni.placeholder=t('newF');ni.setAttribute('aria-label',t('newF'));ni.maxLength=40;
+    a.onsubmit=e=>{e.preventDefault();const f=newField(ni.value);if(!f)return ni.focus();s.f.push('+'+f);c.types['+'+f]=sel.value;openK=sel.value==='list'?'+'+f:'';touch();builder()};
+    a.append(ni,sel,go1);card.append(a);return card});
+  const b1=el('button','sec',t('addSec')),b2=el('button','main',t('tryF')),b3=el('button','sec danger',t('bReset'));b1.id='bSec';b3.id='bReset';b3.style.marginTop='12px';
+  b1.onclick=()=>{c.secs.push({id:uid(),t:'',f:[]});touch();builder();const q=box.querySelectorAll('.bh input');q[q.length-1].focus()};
+  b2.onclick=()=>fresh();b3.onclick=()=>{if(!confirm(t('bResetQ')))return;S.conf.form={types:c.types,opts:c.opts};touch();builder()};
+  box.replaceChildren(...out,b1,b2,b3);
+}
+
 /* ---------- الإعدادات ---------- */
 function keyBox(on){$('keyBox').hidden=!on;$('linked').hidden=on}
 $('rekey').onclick=()=>{keyBox(true);$('c-key').focus()};
@@ -608,12 +789,13 @@ $('c-lang').onchange=()=>setLang($('c-lang').value);
 $('lang').onclick=()=>setLang(S.cfg.lang==='ar'?'he':'ar');
 $('c-save').onclick=async()=>{
   const k=$('c-key').value.trim();if(k){S.cfg.key=k;S.cfg.linked=false}
-  Object.assign(S.cfg,{biz:$('c-biz').value.trim(),phone:$('c-phone').value.trim()});persist();render();
+  {const b=$('c-biz').value.trim(),f=$('c-phone').value.trim();if(b!==S.cfg.biz||f!==S.cfg.phone){Object.assign(S.cfg,{biz:b,phone:f});if(S.cfg.linked||b||f){Object.assign(S.conf,{biz:b,phone:f,at:S.cfg.linked?Date.now():Math.max(1,S.conf.at)});S.confD=true}}}persist();render();
   if(!S.cfg.key)return toast(t('savedLocal'));
   $('c-save').disabled=true;const ok=await sync();$('c-save').disabled=false;keyBox(!S.cfg.linked);$('c-key').value='';toast(ok?t('connected'):t(state[0]==='e'?state:'syncing'),5000);
 };
 
 if(document.fonts)Promise.all(['400','700'].map(w=>document.fonts.load(w+' 20px Rubik','رאA1₪'))).then(()=>{if(view==='preview'&&doc)build()}).catch(()=>{});
+(async()=>{const ks=await idb('readonly',o=>o.getAllKeys())||[],use=new Set(pend().map(q=>q[1]));ks.filter(k=>isL(k)&&!use.has(k)).forEach(pDel);for(const k in S.up)if(!use.has(k))delete S.up[k]})();
 words();monthRange();if(!S.cfg.key&&!location.hash)location.replace('#settings');route();sync();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
